@@ -1,0 +1,19 @@
+{
+  "name": "zvukogram",
+  "owner": {
+    "name": "Zvukogram",
+    "url": "https://zvukogram.com"
+  },
+  "metadata": {
+    "description": "Official Zvukogram plugins and skills for AI-powered video sound design.",
+    "version": "1.6.0"
+  },
+  "plugins": [
+    {
+      "name": "zvukogram-audio",
+      "source": "./",
+      "description": "Connect Zvukogram Audio MCP (72k+ SFX, 30k+ music tracks, 4.2k+ music moments) and install the video sound-design spotting & mixing skill.",
+      "version": "1.6.0"
+    }
+  ]
+}

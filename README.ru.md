@@ -1,0 +1,215 @@
+# Звукограм Audio MCP
+
+**Семантический и акустический поиск по 72 286 звуковым эффектам, 30 649 музыкальным трекам и 4 241 режиссёрскому музыкальному моменту — для AI-агентов видеомонтажа и саунд-дизайна.**
+
+[English version (README.md)](./README.md) · [Витрина и документация на сайте](https://zvukogram.com/mcp/) · [Инструкция для AI-агентов (RU)](./docs/setup.md) · [Скилл для агентов (SKILL.md)](./skills/zvukogram-audio/SKILL.md)
+
+---
+
+## Зачем нужен Звукограм Audio MCP?
+
+- **Готовый Streamable HTTP (`https://zvukogram.com/mcp/`)** — подключается одной командой или JSON-фрагментом без локальной установки и баз данных.
+- **Гостевой доступ сразу из коробки** — ключ не нужен, чтобы попробовать (`75` поисков SFX + `10` музыки); опциональный ключ из [zvukogram.com/profile](https://zvukogram.com/profile/) открывает лимиты аккаунта и тарифа Pro.
+- **Заточен под реальное сведение видео** — каждый трек приходит с `audio_profile` (акустический профиль, `is_pitched`, `sfx_headroom`), `mix_hint` (обрезка тишины `trim_lead_ms`, выравнивание пика `peak_offset_ms`, EQ-карман под голос, фильтры сайдчейна, потолок гейна), `category`, `downloads` и `popularity_tier`.
+- **Режиссёрские музыкальные моменты (`usage="music_moment"`)** — точечный поиск **6–11 с драматургических участков** внутри треков (клиффхэнгер, дроп, интрига, рок-переход, торжественное раскрытие) с готовыми `ffmpeg_cut`, `ffmpeg_fade` и точными таймкодами `peak_align`.
+- **Встроенный `stdio`-бридж без зависимостей** — для Claude Desktop и любых клиентов без поддержки Remote Streamable HTTP запускается напрямую с GitHub через `npx -y github:zvukogramcom/zvukogram-mcp` (Node.js ≥ 18, 0 зависимостей).
+- **Готовый агентский скилл (`SKILL.md`)** — обучает AI-агента споттингу по визуальным событиям, защите от тональных конфликтов (`unpitched_only: true`) и трём проверенным схемам сведения в FFmpeg (`with_vo`, `promo_short_vo`, `no_vo_reel`).
+
+---
+
+## Быстрый старт
+
+### Вариант 1: Прямое подключение по Streamable HTTP (рекомендуется)
+
+Работает нативно в **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, **Windsurf**, **VS Code / GitHub Copilot**, **OpenClaw**, **OpenCode**, **Gemini CLI**, **Kimi Code**, **Cline**, **Roo Code**, **Zed**, **n8n** и **Make**.
+
+#### Claude Code
+```bash
+claude mcp add --transport http zvukogram https://zvukogram.com/mcp/
+```
+С опциональным API-ключом из профиля:
+```bash
+claude mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-API-Key: ВАШ_КЛЮЧ"
+```
+
+#### OpenAI Codex
+```bash
+codex mcp add zvukogram --url https://zvukogram.com/mcp/
+```
+
+#### Google Antigravity (`~/.gemini/config/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "zvukogram": {
+      "serverUrl": "https://zvukogram.com/mcp/"
+    }
+  }
+}
+```
+
+#### Cursor / Windsurf / Cline / Roo Code (`.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "zvukogram": {
+      "url": "https://zvukogram.com/mcp/"
+    }
+  }
+}
+```
+
+#### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "zvukogram": {
+      "type": "http",
+      "url": "https://zvukogram.com/mcp/"
+    }
+  }
+}
+```
+
+> Готовые конфиги для всех клиентов (включая OpenCode, OpenClaw, Gemini CLI и Codex TOML) лежат в папке [`configs/`](./configs/) и в [`docs/setup.md`](./docs/setup.md).
+
+---
+
+### Вариант 2: Локальный `stdio`-бридж (для Claude Desktop и `stdio`-клиентов)
+
+Если клиент поддерживает только локальный `stdio`, подключи официальный 0-dep бридж напрямую с GitHub (нужен **Node.js ≥ 18**):
+
+```json
+{
+  "mcpServers": {
+    "zvukogram": {
+      "command": "npx",
+      "args": ["-y", "github:zvukogramcom/zvukogram-mcp"],
+      "env": {
+        "ZVUKOGRAM_API_KEY": ""
+      }
+    }
+  }
+}
+```
+
+*(Для гостевого режима оставь `ZVUKOGRAM_API_KEY` пустым или убери блок `env`. Ключ можно получить в [профиле Звукограма](https://zvukogram.com/profile/).)*
+
+Или скачай репозиторий локально и проверь соединение бесплатной командой:
+```bash
+git clone https://github.com/zvukogramcom/zvukogram-mcp.git
+cd zvukogram-mcp
+npm run check   # Бесплатная проверка подключения и квоты (0 расхода)
+```
+
+---
+
+### Вариант 3: Передать инструкцию самому AI-агенту
+
+Просто отправь своему агенту ссылку на инструкцию:
+- Русский (GitHub): `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.md`
+- Русский (сайт Звукограма): `https://zvukogram.com/assets/mcp/setup.md`
+- English (GitHub): `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.en.md`
+
+Чтобы агент сразу знал правила споттинга и сведения, подключи скилл [`skills/zvukogram-audio/SKILL.md`](./skills/zvukogram-audio/SKILL.md) (или установи репозиторий как плагин через `.claude-plugin/`).
+
+---
+
+## Инструменты и встроенный промпт
+
+### 1. `search_audio`
+
+Семантический и акустический поиск по **72 286** SFX, **30 649** музыкальным трекам и **4 241** режиссёрскому моменту.
+
+| Параметр | Тип | Описание |
+|---|---|---|
+| `kind` *(обяз.)* | `"sound"` \| `"music"` | Звуковой эффект (`sound`) или музыка / музыкальный момент (`music`). |
+| `query` *(обяз.)* | `string` (1–400 симв.) | Короткое предметное описание одного образа (**3–6 слов** на одном языке, без отрицаний). Работает на русском и английском. |
+| `limit` | `integer` (`1..10`, по умолч. `3`) | Количество результатов (`3..5` оптимально для музыкальных моментов и SFX поверх музыки). |
+| `usage` | `enum` | Роль в монтаже: `ambience_bed`, `foley_action`, `transition`, `ui_accent`, `music_under_vo`, `music_solo`, **`music_moment`**. |
+| `moment_role` | `enum` | Опциональный монтажный приём для `kind="music"` + `usage="music_moment"`: `cliffhanger_cut`, `drop_impact`, `triumph_reveal`, `breakdown_suspense`, `intro_hook`, `emotional_swell`, `outro_resolve`, `break_transition`, `hero_riff_solo`, `intrigue_pulse`, `buildup_riser`, `calm_breathing`, `unexpected_twist`. |
+| `scene_mood` | `enum` | Настроение сцены: `warm_quiet`, `balanced`, `energetic_tech`, `dark_suspense`, `playful`. |
+| `mix_context` | `enum` | Контекст сведения: `with_vo` *(по умолч.)*, `promo_short_vo` *(динамичный Shorts/Reels с диктором `-16 LUFS`)*, `no_vo_reel` *(безголосый моушн-ролик, 2-Bus)*. |
+| `unpitched_only` | `boolean` | Для `kind="sound"`: отсеивает тональные чаймы/колокольчики/алерты, оставляя сухой нетональный фоли поверх музыки. |
+| `bpm_min`, `bpm_max` | `integer` (`30..240`) | Диапазон темпа BPM для музыки (с учётом октавной кратности `0.5× / 1× / 2×`). |
+| `min_duration_sec` | `number` (`1..3600`) | Минимальная длительность трека в секундах. |
+
+### 2. `get_access`
+
+Бесплатная проверка (`0` расхода квоты): возвращает текущий тариф (`guest` / `free` / `pro`), лимиты, остаток поисков и время сброса.
+
+### 3. Бесплатный встроенный промпт `sound_design_blueprint`
+
+Вызов `prompts/get` с `name="sound_design_blueprint"` (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) бесплатно возвращает полный чек-лист споттинга, карту жестов и формулы сведения в FFmpeg.
+
+---
+
+## Пример: поиск музыкального момента
+
+```json
+{
+  "kind": "music",
+  "usage": "music_moment",
+  "query": "мощный рок переход с электрогитарой в финале",
+  "limit": 5
+}
+```
+
+В ответе возвращается блок `moment_cue`:
+- `moment_quality` (`8–9` — лучшие моменты), `instruments_heard_ru`, `narrative_ru`
+- Готовые строки `ffmpeg_cut` (`-ss segment_start_sec -t clip_dur_sec`) и `ffmpeg_fade`
+- `sync_mode`: `"peak_align"` (ставь старт вырезанного клипа на `T - pre_roll_sec`, чтобы удар попал точно в кадр `T`) или `"bed_loop"`
+
+---
+
+## Витрина: 6 роликов, на 100% озвученных через Звукограм MCP
+
+Посмотреть и послушать все 6 разножанровых роликов (все 6 треков и 66 SFX получены напрямую из `https://zvukogram.com/mcp/` и сведены до `-15 LUFS / ≤ -1.2 dBTP`) можно на **[zvukogram.com/mcp/](https://zvukogram.com/mcp/)**:
+
+| # | Ролик | Жанр | Длит. | Музыка (live MCP) | Эффектов |
+|---|---|---|---:|---|---:|
+| 1 | Nova Cluster 4.0 | Hi-Tech презентация | 21 с | [#98636](https://zvukogram.com/zvuk/98636/) Радарный импульс (107 BPM) | 8 |
+| 2 | Клубный дом «Сосны Резиденс» | Премиум-реклама | 70 с | [#149077](https://zvukogram.com/zvuk/149077/) Пианино в свежести утра (73 BPM) | 10 |
+| 3 | Инфляция и сложный процент | YouTube-эксплейнер | 61 с | [#96790](https://zvukogram.com/zvuk/96790/) Резонанс Алгоритмов (100 BPM) | 7 |
+| 4 | Утро в маленькой кофейне | Уютный Lifestyle | 65 с | [#99438](https://zvukogram.com/zvuk/99438/) Аромат утреннего кофе (98 BPM) | 16 |
+| 5 | Почему коты всегда падают на лапы? | Мульт / научпоп | 58 с | [#144549](https://zvukogram.com/zvuk/144549/) Парижский полдень за столиком (80 BPM) | 13 |
+| 6 | Дело маяка №7 | Трукрайм / детектив | 62 с | [#147523](https://zvukogram.com/zvuk/147523/) Кларнет в дымке архива (82 BPM) | 12 |
+
+---
+
+## Структура репозитория
+
+```text
+├── bin/zvukogram-mcp.js           # 0-dep Node.js stdio <-> Streamable HTTP бридж (+ --check)
+├── configs/                       # Готовые конфиги для 8+ MCP-клиентов
+├── docs/
+│   ├── setup.md                   # Инструкция подключения для AI-агентов (RU)
+│   └── setup.en.md                # Инструкция подключения для AI-агентов (EN)
+├── skills/zvukogram-audio/
+│   └── SKILL.md                   # Скилл саунд-дизайна и споттинга для AI-агентов
+├── .claude-plugin/                # Манифесты плагина для Claude Code
+├── .mcp.json                      # Готовый конфиг удалённого MCP
+├── server.json                    # Манифест для Official MCP Registry (schema 2025-12-11)
+└── test/bridge.test.js            # Автотесты бриджа (офлайн + опциональный --live)
+```
+
+---
+
+## Проверка и тесты
+
+```bash
+# Офлайн unit-тесты (NDJSON, Content-Length, SSE, CLI-флаги, мок-сервер)
+npm test
+
+# Бесплатная проверка подключения и квоты на https://zvukogram.com/mcp/ (0 квоты)
+npm run check
+
+# Полный прогон включая живой рукопожатие-тест
+npm run test:live
+```
+
+---
+
+## Лицензия
+
+MIT © [Звукограм](https://zvukogram.com)

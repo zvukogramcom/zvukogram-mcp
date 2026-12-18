@@ -1,0 +1,22 @@
+{
+  "name": "zvukogram-audio",
+  "version": "1.6.0",
+  "description": "Zvukogram Audio MCP + Sound Design skill: semantic & acoustic search across 72,000+ sound effects, 30,000+ music tracks, and 4,200+ directorial music moments with mix hints.",
+  "author": {
+    "name": "Zvukogram",
+    "url": "https://zvukogram.com/mcp/"
+  },
+  "homepage": "https://zvukogram.com/mcp/",
+  "repository": "https://github.com/zvukogramcom/zvukogram-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "zvukogram",
+    "sfx",
+    "music",
+    "sound-design",
+    "video-editing"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

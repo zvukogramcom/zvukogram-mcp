@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "zvukogram": {
+        "url": "https://zvukogram.com/mcp/",
+        "transport": "streamable-http"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "@zvukogram/mcp",
+  "version": "1.6.0",
+  "description": "Official Zvukogram Audio MCP — semantic & acoustic search across 72,000+ sound effects, 30,000+ music tracks, and 4,200+ directorial music moments with mix hints and zero-dependency stdio bridge.",
+  "license": "MIT",
+  "author": "Zvukogram <support@zvukogram.com>",
+  "homepage": "https://zvukogram.com/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zvukogramcom/zvukogram-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zvukogramcom/zvukogram-mcp/issues"
+  },
+  "main": "bin/zvukogram-mcp.js",
+  "bin": {
+    "zvukogram-mcp": "./bin/zvukogram-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "configs/",
+    "docs/",
+    "skills/",
+    ".claude-plugin/",
+    ".mcp.json",
+    "server.json",
+    "README.md",
+    "README.ru.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/zvukogram-mcp.js",
+    "check": "node bin/zvukogram-mcp.js --check",
+    "test": "node test/bridge.test.js",
+    "test:live": "node test/bridge.test.js --live"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "zvukogram",
+    "sound-effects",
+    "sfx",
+    "music",
+    "sound-design",
+    "video-editing",
+    "audio-search",
+    "streamable-http",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "zvukogram": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:zvukogramcom/zvukogram-mcp"
+      ],
+      "env": {
+        "ZVUKOGRAM_API_KEY": ""
+      }
+    }
+  }
+}

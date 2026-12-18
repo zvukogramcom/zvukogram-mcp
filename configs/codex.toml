@@ -1,0 +1,4 @@
+[mcp_servers.zvukogram]
+url = "https://zvukogram.com/mcp/"
+# Optional: set ZVUKOGRAM_API_KEY in your environment for account or Pro quotas
+# bearer_token_env_var = "ZVUKOGRAM_API_KEY"

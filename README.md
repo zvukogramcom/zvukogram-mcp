@@ -1,0 +1,222 @@
+# Zvukogram Audio MCP
+
+**Semantic & acoustic search across 72,000+ sound effects, 30,000+ background music tracks, and 4,200+ directorial music moments — built for AI video editors and sound-design agents.**
+
+[Русская версия (README.ru.md)](./README.ru.md) · [Live Showcase & Docs](https://zvukogram.com/mcp/) · [Agent Setup (EN)](./docs/setup.en.md) · [Agent Setup (RU)](./docs/setup.md) · [Agent Skill](./skills/zvukogram-audio/SKILL.md)
+
+---
+
+## Why Zvukogram Audio MCP?
+
+- **Hosted Streamable HTTP (`https://zvukogram.com/mcp/`)** — connect in one command or JSON snippet with zero local setup.
+- **Guest access out of the box** — no API key required to try (`75` SFX + `10` music trial searches); add an optional key from [zvukogram.com/profile](https://zvukogram.com/profile/) for account or Pro quotas.
+- **Built for real video mixes, not just filename search** — every result includes `audio_profile` (acoustic traits, `is_pitched`, `sfx_headroom`), `mix_hint` (silence trim `trim_lead_ms`, peak alignment `peak_offset_ms`, vocal-pocket EQ, sidechain filters, gain bounds), `category`, `downloads`, and `popularity_tier`.
+- **Directorial Music Moments (`usage="music_moment"`)** — find exact **6–11s dramatic turns** inside full tracks (cliffhanger cut, drop impact, intrigue pulse, rock transition, triumphant reveal) with ready-to-run `ffmpeg_cut`, `ffmpeg_fade`, and `peak_align` timestamps.
+- **Zero-dependency `stdio` bridge included** — for Claude Desktop or any `stdio`-only MCP client, run directly from GitHub with `npx -y github:zvukogramcom/zvukogram-mcp` (Node.js ≥ 18).
+- **Drop-in Agent Skill (`SKILL.md`)** — teaches AI agents visual-event spotting, tonal-clash prevention (`unpitched_only: true`), and 3 proven FFmpeg mixing architectures (`with_vo`, `promo_short_vo`, `no_vo_reel`).
+
+---
+
+## Quick Start
+
+### Option 1: Direct Streamable HTTP (Recommended)
+
+Works natively in **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, **Windsurf**, **VS Code / GitHub Copilot**, **OpenClaw**, **OpenCode**, **Gemini CLI**, **Kimi Code**, **Cline**, **Roo Code**, **Zed**, **n8n**, and **Make**.
+
+#### Claude Code
+```bash
+claude mcp add --transport http zvukogram https://zvukogram.com/mcp/
+```
+With an optional API key:
+```bash
+claude mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-API-Key: YOUR_KEY"
+```
+
+#### OpenAI Codex
+```bash
+codex mcp add zvukogram --url https://zvukogram.com/mcp/
+```
+
+#### Google Antigravity (`~/.gemini/config/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "zvukogram": {
+      "serverUrl": "https://zvukogram.com/mcp/"
+    }
+  }
+}
+```
+
+#### Cursor / Windsurf / Cline / Roo Code (`.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "zvukogram": {
+      "url": "https://zvukogram.com/mcp/"
+    }
+  }
+}
+```
+
+#### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "zvukogram": {
+      "type": "http",
+      "url": "https://zvukogram.com/mcp/"
+    }
+  }
+}
+```
+
+> Ready-to-copy config files for every client (including OpenCode, OpenClaw, Gemini CLI, and Codex TOML) are in [`configs/`](./configs/) and [`docs/setup.en.md`](./docs/setup.en.md).
+
+---
+
+### Option 2: Zero-Dependency `stdio` Bridge (Claude Desktop & stdio-only clients)
+
+If your MCP client only supports local `stdio` servers (e.g. Claude Desktop), run the official bridge directly from GitHub via `npx` (requires **Node.js ≥ 18**, **0 npm dependencies**):
+
+```json
+{
+  "mcpServers": {
+    "zvukogram": {
+      "command": "npx",
+      "args": ["-y", "github:zvukogramcom/zvukogram-mcp"],
+      "env": {
+        "ZVUKOGRAM_API_KEY": ""
+      }
+    }
+  }
+}
+```
+
+*(Leave `ZVUKOGRAM_API_KEY` empty for guest mode, or set your key from [zvukogram.com/profile](https://zvukogram.com/profile/).)*
+
+Or clone locally and run with `node`:
+```bash
+git clone https://github.com/zvukogramcom/zvukogram-mcp.git
+cd zvukogram-mcp
+npm run check   # Free health & quota check (0 quota consumed)
+```
+
+---
+
+### Option 3: Let Your AI Agent Install It Automatically
+
+Hand your coding agent one of the setup guides:
+- English: `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.en.md`
+- Russian: `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.md` (mirror of `https://zvukogram.com/assets/mcp/setup.md`)
+
+And optionally install the sound-design skill [`skills/zvukogram-audio/SKILL.md`](./skills/zvukogram-audio/SKILL.md) (or add this repository as a Claude Code plugin via `.claude-plugin/`).
+
+---
+
+## Tools & Built-in Prompt
+
+### 1. `search_audio`
+
+Semantic & acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `kind` *(required)* | `"sound"` \| `"music"` | Sound effects (`sound`) or background music / music moments (`music`). |
+| `query` *(required)* | `string` (1–400 chars) | Short concrete description of one acoustic image (**3–6 words** in a single language, no negations). Works in both Russian and English. |
+| `limit` | `integer` (`1..10`, default `3`) | Number of results to return (`3..5` recommended for music moments and SFX over music). |
+| `usage` | `enum` | Role in the edit: `ambience_bed`, `foley_action`, `transition`, `ui_accent`, `music_under_vo`, `music_solo`, **`music_moment`**. |
+| `moment_role` | `enum` | Optional editorial role for `kind="music"` + `usage="music_moment"`: `cliffhanger_cut`, `drop_impact`, `triumph_reveal`, `breakdown_suspense`, `intro_hook`, `emotional_swell`, `outro_resolve`, `break_transition`, `hero_riff_solo`, `intrigue_pulse`, `buildup_riser`, `calm_breathing`, `unexpected_twist`. |
+| `scene_mood` | `enum` | Scene mood: `warm_quiet`, `balanced`, `energetic_tech`, `dark_suspense`, `playful`. |
+| `mix_context` | `enum` | Mixing context: `with_vo` *(default)*, `promo_short_vo` *(dynamic Shorts/Reels with `-16 LUFS` VO)*, `no_vo_reel` *(2-Bus voiceless motion reel)*. |
+| `unpitched_only` | `boolean` | For `kind="sound"`: exclude tonal chimes/bells/alerts so only dry non-tonal foley safe over background music is returned. |
+| `bpm_min`, `bpm_max` | `integer` (`30..240`) | Tempo range for music (automatically accounts for `0.5× / 1× / 2×` octave multiples). |
+| `min_duration_sec` | `number` (`1..3600`) | Minimum duration in seconds. |
+
+### 2. `get_access`
+
+Free (`0` quota) check returning your active tier (`guest` / `free` / `pro`), limits, remaining searches, and reset timestamp.
+
+### 3. Built-in Prompt: `sound_design_blueprint`
+
+Free (`0` quota) MCP prompt (`prompts/get`) returning a complete spotting checklist, gesture-to-query mapping table, and FFmpeg mixing formulas tailored to `style` (`ui_showcase | talking_head | fairytale | promo`), `language` (`ru | en`), and `mix_context` (`with_vo | promo_short_vo | no_vo_reel`).
+
+---
+
+## Example: Finding a Directorial Music Moment
+
+```json
+{
+  "kind": "music",
+  "usage": "music_moment",
+  "query": "powerful rock electric guitar transition",
+  "limit": 5
+}
+```
+
+Each returned moment includes a `moment_cue` object with:
+- `moment_quality` (`8–9` = top curated moments), `instruments_heard_ru`, and `narrative_ru`
+- Ready-to-run `ffmpeg_cut` (`-ss segment_start_sec -t clip_dur_sec`) and `ffmpeg_fade`
+- `sync_mode`: `"peak_align"` (place the cut clip at `T - pre_roll_sec` so the hit lands on exact frame `T`) or `"bed_loop"`
+
+---
+
+## Live Showcase (100% Scored via Zvukogram MCP)
+
+Watch 6 full multi-genre video demos (all music tracks and all 66 SFX cues fetched directly from `https://zvukogram.com/mcp/` and mastered to `-15 LUFS / ≤ -1.2 dBTP`) on **[zvukogram.com/mcp/](https://zvukogram.com/mcp/)**:
+
+| # | Demo Video | Genre | Length | Music Track (Live MCP) | SFX Cues |
+|---|---|---|---|---|---:|
+| 1 | Nova Cluster 4.0 | Hi-Tech Launch | 21s | [#98636](https://zvukogram.com/zvuk/98636/) (107 BPM) | 8 |
+| 2 | Sosny Residence | Premium Real Estate | 70s | [#149077](https://zvukogram.com/zvuk/149077/) (73 BPM) | 10 |
+| 3 | Inflation & Compound Interest | YouTube Explainer | 61s | [#96790](https://zvukogram.com/zvuk/96790/) (100 BPM) | 7 |
+| 4 | Morning at a Small Coffee Shop | Cozy Lifestyle | 65s | [#99438](https://zvukogram.com/zvuk/99438/) (98 BPM) | 16 |
+| 5 | Why Do Cats Always Land on Their Feet? | Animated Science | 58s | [#144549](https://zvukogram.com/zvuk/144549/) (80 BPM) | 13 |
+| 6 | The Lighthouse Case #7 | True Crime / Mystery | 62s | [#147523](https://zvukogram.com/zvuk/147523/) (82 BPM) | 12 |
+
+---
+
+## Repository Layout
+
+```text
+├── bin/zvukogram-mcp.js           # Zero-dep Node.js stdio <-> Streamable HTTP bridge (+ --check)
+├── configs/                       # Drop-in config templates for 8+ MCP clients
+├── docs/
+│   ├── setup.en.md                # Agent-ready setup & workflow guide (EN)
+│   └── setup.md                   # Agent-ready setup & workflow guide (RU)
+├── skills/zvukogram-audio/
+│   └── SKILL.md                   # AI agent sound-design spotting & mixing skill
+├── .claude-plugin/                # Claude Code plugin & marketplace manifests
+├── .mcp.json                      # Drop-in remote MCP configuration
+├── server.json                    # Official MCP Registry manifest (schema 2025-12-11)
+└── test/bridge.test.js            # Automated unit + optional live endpoint tests
+```
+
+---
+
+## Development & Testing
+
+```bash
+# Run offline unit tests (framing, CLI args, SSE parsing, mock HTTP server)
+npm test
+
+# Run free live connectivity check against https://zvukogram.com/mcp/ (0 quota)
+npm run check
+
+# Run full test suite including live handshake
+npm run test:live
+```
+
+---
+
+## Quotas & Pricing
+
+- **Guest** — free trial search with no account or key required.
+- **Free Account** — sign up at [zvukogram.com](https://zvukogram.com/) and create an API key in [Profile](https://zvukogram.com/profile/).
+- **Zvukogram Pro** — high daily search quotas for production video pipelines ([Pro plans](https://zvukogram.com/index.php?r=kassaV2/pro)).
+
+---
+
+## License
+
+MIT © [Zvukogram](https://zvukogram.com)

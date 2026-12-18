@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zvukogram": {
+      "type": "http",
+      "url": "https://zvukogram.com/mcp/"
+    }
+  }
+}

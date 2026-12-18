@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "zvukogram": {
+      "type": "remote",
+      "url": "https://zvukogram.com/mcp/",
+      "enabled": true,
+      "oauth": false
+    }
+  }
+}
