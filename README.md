@@ -124,7 +124,7 @@ Semantic & acoustic search across **72,286** sound effects, **30,649** music tra
 |---|---|---|
 | `kind` *(required)* | `"sound"` \| `"music"` | Sound effects (`sound`) or background music / music moments (`music`). |
 | `query` *(required)* | `string` (1–400 chars) | Short concrete description of one acoustic image (**3–6 words** in a single language, no negations). Works in both Russian and English. |
-| `limit` | `integer` (`1..10`, default `3`) | Number of results to return (`3..5` recommended for music moments and SFX over music). |
+| `limit` | `integer` (`1..10`, default `3`) | Number of results to return (gently capped by plan without errors: Guest `3`, Free / Pro `5`, Pro+ / Studio `10`). |
 | `usage` | `enum` | Role in the edit: `ambience_bed`, `foley_action`, `transition`, `ui_accent`, `music_under_vo`, `music_solo`, **`music_moment`**. |
 | `moment_role` | `enum` | Optional editorial role for `kind="music"` + `usage="music_moment"`: `cliffhanger_cut`, `drop_impact`, `triumph_reveal`, `breakdown_suspense`, `intro_hook`, `emotional_swell`, `outro_resolve`, `break_transition`, `hero_riff_solo`, `intrigue_pulse`, `buildup_riser`, `calm_breathing`, `unexpected_twist`. |
 | `scene_mood` | `enum` | Scene mood: `warm_quiet`, `balanced`, `energetic_tech`, `dark_suspense`, `playful`. |
@@ -135,7 +135,7 @@ Semantic & acoustic search across **72,286** sound effects, **30,649** music tra
 
 ### 2. `get_access`
 
-Free (`0` quota) check returning your active tier (`guest` / `free` / `pro`), rate limits, daily quotas, remaining searches, and reset timestamp. *(In MCP v1.7+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
+Free (`0` quota) check returning your active tier (`guest` / `free` / `pro` / `pro_plus` / `studio`), `features`, rate limits, quotas, remaining searches, and reset timestamps. *(In MCP v1.8+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
 
 ### 3. Built-in Prompt: `sound_design_blueprint`
 
@@ -211,9 +211,16 @@ npm run test:live
 
 ## Quotas & Pricing
 
-- **Guest** — free trial search with no account or key required.
-- **Free Account** — sign up at [zvukogram.com](https://zvukogram.com/) and create an API key in [Profile](https://zvukogram.com/profile/).
-- **Zvukogram Pro** — high daily search quotas for production video pipelines ([Pro plans](https://zvukogram.com/index.php?r=kassaV2/pro)).
+| Tier | SFX Search (day / month) | Music Search (day / month) | Max `limit` | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|
+| **Guest** (no key) | 75 one-time | 10 one-time | 3 | 6 / 4 |
+| **Free Account** ([API key](https://zvukogram.com/profile/)) | **20 / day** | **5 / day** | 5 | 12 / 6 |
+| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
+| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 10 | 40 / 12 |
+| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 10 | 60 / 20 (priority) |
+
+- Identical repeats within 5 minutes (case/whitespace normalized), empty results, and server errors cost **`0` quota**.
+- Parallel agent tool-call batches are queued smoothly without `busy` errors.
 
 ---
 

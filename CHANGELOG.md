@@ -2,6 +2,15 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [1.8.0] - 2026-12-19
+
+### Added
+- Support & documentation for **Zvukogram MCP v1.8.0** multi-tier tariffs (`Guest`, recurring daily `Free` 20 SFX + 5 music/day, `Pro`, `Pro+`, `Studio`).
+- Soft per-plan `limit` capping (`Guest: 3`, `Free / Pro: 5`, `Pro+ / Studio: 10`) with zero errors for agents (`quota.max_limit`, `requested_limit`, `effective_limit`).
+- `features` block in `get_access` (`max_results_per_search`, `priority_queue`, `extended_mcp`, `agent_download`, `batch_processing`, `higher_rate_limit`) and priority search slot queueing for `Studio`.
+- Parallel burst smoothing (queued concurrency slots + server-side ONNX/tokenizer thread-safety fix `v8.4.3`) so 4–6 simultaneous agent calls complete cleanly with zero `busy` or timeout errors.
+- Updated `server.json`, `.claude-plugin/`, `README.md`, `README.ru.md`, `docs/setup.md`, `docs/setup.en.md`, and `skills/zvukogram-audio/SKILL.md` to `v1.8.0`.
+
 ## [1.7.0] - 2026-12-19
 
 ### Added

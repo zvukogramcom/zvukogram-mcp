@@ -3,7 +3,7 @@
   "name": "com.zvukogram/audio-search",
   "title": "Zvukogram Audio Search",
   "description": "Semantic & acoustic search across 72,000+ sound effects, 30,000+ music tracks, and 4,200+ directorial music moments with mix hints for video editing and AI sound design.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "websiteUrl": "https://zvukogram.com/mcp/",
   "repository": {
     "url": "https://github.com/zvukogramcom/zvukogram-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Optional Zvukogram profile API key (https://zvukogram.com/profile/) for account quotas and Pro access. Omit for guest access.",
+          "description": "Optional Zvukogram profile API key (https://zvukogram.com/profile/) for daily Free (20 SFX + 5 music/day) and Pro / Pro+ / Studio quotas. Omit for guest trial access.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

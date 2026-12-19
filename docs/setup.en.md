@@ -186,14 +186,14 @@ Report the connection status, remaining quota, and the 2 returned tracks with du
 
 ---
 
-## Step 3. Tools & Sound-Design Workflow (MCP v1.7)
+## Step 3. Tools & Sound-Design Workflow (MCP v1.8)
 
 ### `search_audio`
-Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, `popularity_tier`, and a compact **`quota`** status block, plus `moment_cue` in `usage="music_moment"` mode. Identical repeats within 5 minutes and empty searches cost **`0` quota** (the 5th identical repeat triggers `duplicate_loop`; follow `quota.notice.action`).
+Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, `popularity_tier`, and a compact **`quota`** status block (`plan`, `charged`, `source`, `remaining`, `limit`, `max_limit`, `notice`), plus `moment_cue` in `usage="music_moment"` mode. Identical repeats within 5 minutes and empty searches cost **`0` quota** (the 5th identical repeat triggers `duplicate_loop`; follow `quota.notice.action`).
 
 - `kind`: `"sound"` or `"music"`
 - `query`: short concrete description of one acoustic image in one language (**3–6 words**, no negations, no mixed languages)
-- `limit`: `1..10` (default `3`; use `3..5` for music moments and SFX over music)
+- `limit`: `1..10` (default `3`; gently capped by plan without errors: Guest `3`, Free / Pro `5`, Pro+ / Studio `10`)
 - `usage`: `"ambience_bed"`, `"foley_action"`, `"transition"`, `"ui_accent"`, `"music_under_vo"`, `"music_solo"`, `"music_moment"`
 - `moment_role` *(optional for `kind="music"` + `usage="music_moment"`)*: `"cliffhanger_cut"`, `"drop_impact"`, `"triumph_reveal"`, `"breakdown_suspense"`, `"intro_hook"`, `"emotional_swell"`, `"outro_resolve"`, `"break_transition"`, `"hero_riff_solo"`, `"intrigue_pulse"`, `"buildup_riser"`, `"calm_breathing"`, `"unexpected_twist"`
 - `scene_mood`: `"warm_quiet"`, `"balanced"`, `"energetic_tech"`, `"dark_suspense"`, `"playful"`
@@ -203,7 +203,16 @@ Semantic and acoustic search across **72,286** sound effects, **30,649** music t
 - `min_duration_sec` *(`1..3600`)*: minimum track duration
 
 ### `get_access`
-Returns plan (`guest` / `free` / `pro`), daily limits, remaining searches, and reset time without consuming quota.
+Returns plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `features`, rate limits, remaining searches (daily & monthly), and reset times without consuming quota.
+
+### Plans & Fair Quota Limits
+| Plan | SFX Search (day / month) | Music Search (day / month) | Max `limit` | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|
+| **Guest** (no key) | 75 one-time | 10 one-time | 3 | 6 / 4 |
+| **Free Account** (API key) | **20 / day** | **5 / day** | 5 | 12 / 6 |
+| **Pro** (299 ₽/mo) | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
+| **Pro+** (599 ₽/mo) | 500 / 5,000 | 200 / 3,000 | 10 | 40 / 12 |
+| **Studio** (1,490 ₽/mo) | 2,000 / 30,000 | 1,000 / 15,000 | 10 | 60 / 20 (priority) |
 
 ### Built-in Free Prompt: `sound_design_blueprint`
 Call `prompts/get` with `name="sound_design_blueprint"` (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) for a zero-quota spotting checklist, gesture-to-query table, and FFmpeg mixing formulas.

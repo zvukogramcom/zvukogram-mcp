@@ -9,12 +9,12 @@ Use this skill whenever you need to find sound effects (SFX), background music, 
 
 ## 1. Available MCP Tools & Prompts
 
-- **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro`), rate limits, and remaining daily searches.
-- **Quota hygiene (MCP v1.7+):** reuse returned items; identical repeats within 5 minutes and empty searches cost `0` quota (5th identical repeat triggers `duplicate_loop`); always follow `quota.notice.action`.
+- **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `features` (`max_results_per_search`, `priority_queue`), rate limits, and remaining searches.
+- **Quota hygiene (MCP v1.8+):** reuse returned items; identical repeats within 5 minutes and empty searches cost `0` quota (5th identical repeat triggers `duplicate_loop`); `limit` is gently capped by plan (Guest `3`, Free/Pro `5`, Pro+/Studio `10`); always follow `quota.notice.action`.
 - **`search_audio`** — search **72,000+ SFX**, **30,000+ music tracks**, and **4,200+ curated directorial music moments**.
   - `kind`: `"sound"` or `"music"`
   - `query`: **3–6 concrete words in a single language** describing one acoustic image. Do not mix languages or use negations (e.g., avoid `"no hiss"`).
-  - `limit`: `1..10` (default `3`; use `3..5` for music moments and SFX over music).
+  - `limit`: `1..10` (default `3`; softly capped by plan: Guest `3`, Free/Pro `5`, Pro+/Studio `10`).
   - `usage`: `"ambience_bed"`, `"foley_action"`, `"transition"`, `"ui_accent"`, `"music_under_vo"`, `"music_solo"`, or `"music_moment"` (for 6–11s dramatic cuts inside tracks).
   - `moment_role` *(optional for `kind="music"` + `usage="music_moment"`)*: `"cliffhanger_cut"`, `"drop_impact"`, `"triumph_reveal"`, `"breakdown_suspense"`, `"intro_hook"`, `"emotional_swell"`, `"outro_resolve"`, `"break_transition"`, `"hero_riff_solo"`, `"intrigue_pulse"`, `"buildup_riser"`, `"calm_breathing"`, `"unexpected_twist"`.
   - `scene_mood`: `"warm_quiet"`, `"balanced"`, `"energetic_tech"`, `"dark_suspense"`, `"playful"`.
