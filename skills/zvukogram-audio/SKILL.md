@@ -98,6 +98,7 @@ Use `kind="music"`, `usage="music_moment"` when you need a **6–11 second drama
 - Placement (`moment_cue.sync_mode`):
   - **`"peak_align"`**: to land the peak/hit/cut at exact timestamp `T`, start the cut clip at **`T - pre_roll_sec`**.
   - **`"bed_loop"`**: place as a smooth atmospheric/rhythmic bed with `ffmpeg_fade`.
+- **Smart Track Edits (`track_edits` on 1,300+ top tracks):** both regular `kind="music"` results (`mix_hint.track_edits`) and `music_moment` results (`moment_cue.track_edits`) attach pre-computed structural timestamps for the same track (`loops`: `main_loop` / `short_loop` / `calm_loop` / `4bar` / `8bar` / `16bar` with `xfade_ms` & `ffmpeg_cut`; `intro_hook`; `transition`; `stinger`; `cutdowns` `15s/30s/60s`; `sections`; plus `audio_profile.camelot`). To search directly for seamless loops, use `usage="music_moment"` with loop terms (`"seamless 8-bar electronic loop"`, `"calm 4-bar loop under voiceover"`).
 
 ---
 

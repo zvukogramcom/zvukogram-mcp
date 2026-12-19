@@ -313,3 +313,13 @@ kimi mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-A
 3. Проверь **`moment_cue.sync_mode`**:
    - **`"peak_align"`**: чтобы пик/удар/обрыв попал **ровно в секунду `T`** (ключевое слово, склейка, логотип), ставь старт вырезанного клипа в точку **`T - pre_roll_sec`** (готовая подсказка в `sync_formula`).
    - **`"bed_loop"`**: ровный цикл без точечного пика — ставь как атмосферную/ритмическую подложку с фейдами из `ffmpeg_fade`.
+
+### Умная разметка топ-треков (`track_edits`: лупы, интро, переходы, стингеры)
+Для **1 307+ самых популярных музыкальных треков** (база постоянно пополняется) в выдачу `search_audio(kind="music")` и `usage="music_moment"` автоматически добавляется блок **`mix_hint.track_edits`** (и **`moment_cue.track_edits`**), а в `audio_profile` — тональность по Камелоту **`camelot`** (например `"8A"`, `"11B"`):
+- **`loops`** — проверенные бесшовные лупы разной длины (`main_loop`, `short_loop`, `calm_loop`, а также `4bar`, `8bar`, `16bar`) с точными `start_sec`, `end_sec`, `duration_sec`, `xfade_ms` и готовым `ffmpeg_cut`.
+- **`intro_hook`** — чистое вступление трека по тактовой сетке (`start_sec`, `dry_end_sec`, `ffmpeg_cut`).
+- **`transition`** — музыкальная перебивка/переход по границе такта (`boundary_sec`, `lead_in_sec`, `impact_ratio`, `ffmpeg_cut`).
+- **`stinger`** — финальная отбивка (`natural_finale` с натуральным хвостом или `crafted_cadence_hit` с аккордом и `fade_out_sec`).
+- **`cutdowns`** (`15s` / `30s` / `60s`) и **`sections`** (`body` / `peak` / `outro` с таймкодами и `energy_rel`).
+
+**Как искать бесшовные лупы напрямую:** передай `usage="music_moment"` и укажи в `query` нужную длину или характер (*«бесшовный луп 8 тактов электроника для фона»*, *«спокойный луп 4 такта под диктора»*, *«длинный луп 16 тактов»*) — движок сразу вернёт `markup_source="smart_v5"`, `selected_loop_key`, `xfade_ms`, готовый `ffmpeg_cut` и все остальные секции того же трека в `track_edits`, чтобы смонтировать интро, тело, переход и стингер в одной тональности и аранжировке.
