@@ -210,7 +210,7 @@ kimi mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-A
 
 ---
 
-## Доступные инструменты сервера (MCP v2.0)
+## Доступные инструменты сервера (MCP v2.1)
 
 ### `search_audio`
 Семантический и акустический поиск по публичному каталогу Звукограма (**72 286** звуковых эффектов, **30 649** музыкальных треков и **4 241** размеченный режиссёрский музыкальный момент). Каждый элемент ответа содержит `audio_profile`, `mix_hint` (готовые фэйды, обрезка тишины, громкость, EQ-фильтр, сайдчейн), `category`, `downloads`, `popularity_tier` и компактный блок **`quota`** (`plan`, `charged`, `source`, `remaining`, `limit`, `max_limit`, `notice`), а в режиме `usage="music_moment"` — блок **`moment_cue`** с точными таймкодами вырезки и пика. Идентичные повторы в течение 5 минут и пустые поиски **не тратят квоту (`0`)**; на 5-м подряд одинаковом повторе срабатывает защита `duplicate_loop` (следуй `quota.notice.action`).
@@ -224,6 +224,13 @@ kimi mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-A
 - `unpitched_only`: *(опционально, boolean, только для `kind="sound"`)* при наложении SFX поверх фоновой музыки **всегда передавай `true`** — исключает тональные чаймы/колокольчики/алерты, оставляя сухой нетональный фоли
 - `bpm_min`, `bpm_max`: *(опционально, для музыки)* диапазон темпа BPM (`30..240`, учитывает октавную кратность `0.5× / 1× / 2×`)
 - `min_duration_sec`: *(опционально)* минимальная длительность трека в секундах (`1..3600`)
+- `exclude_ids`: *(опционально, MCP v2.1+)* массив до 50 `site_id`, которые нужно исключить из выдачи, чтобы подобрать свежие альтернативы
+
+### `batch_search_audio` (MCP v2.1+, Pro+ / Studio / Архивный Pro)
+
+Пакетный поиск SFX и музыки сразу по нескольким сценам за один вызов MCP (`scenes`: массив из `1..20` объектов с параметрами `search_audio` + опциональными `scene_id` и `timestamp_sec`, плюс `deduplicate_tracks: true` по умолчанию, чтобы одинаковые сцены не получали один и тот же `site_id`).
+- Доступный лимит сцен смотри в `get_access.features.max_batch_scenes` (**Pro+** — до `8`, **Studio** — до `20`, **Архивный Pro** — до `5`). Сцены сверх лимита мягко возвращаются со статусом `batch_limit_exceeded` (`charged: 0`).
+- Весь пакет тратит `1` токен RPM, а квота списывается по каждой непустой некэшированной сцене (повтор в течение 5 минут бесплатен). На Госте, Free и базовом Pro используй `search_audio`.
 
 ### `get_download_url` (MCP v2.0+)
 
@@ -253,8 +260,10 @@ kimi mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-A
 
 Если у гостя закончились поиски (`reason=guest_limit`) или скачивания (`code=trial_limit`, `reason=guest_download_limit`), предложи подключить ключ бесплатного аккаунта. Ждать полуночи не нужно. Если поиски закончились, оставшиеся скачивания можно использовать для уже найденных файлов.
 
-### Встроенный бесплатный промпт `sound_design_blueprint`
-Вызов `prompts/get` с `name="sound_design_blueprint"` (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) **бесплатно (0 квоты)** возвращает полный чек-лист споттинга, карту жестов и формулы сведения для `with_vo`, `promo_short_vo`, `no_vo_reel` и `music_moment`.
+### Встроенные бесплатные промпты (`prompts/get`, 0 квоты)
+- **`sound_design_blueprint`** (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) — полный чек-лист споттинга, карта жестов и формулы сведения для `with_vo`, `promo_short_vo`, `no_vo_reel` и `music_moment`.
+- **`script_to_audio_plan`** *(MCP v2.1+)* (`language`: `ru | en`, `mix_context`, `batch_enabled`: `yes | no`) — раскладывает сценарий или раскадровку на таблицу сцен с таймкодами и готовый план для `batch_search_audio` / `search_audio`.
+- **`video_music_matcher`** *(MCP v2.1+)* (`genre`, `language`: `ru | en`, `mix_context`) — подбор фоновой музыки (`music_under_vo` / `music_solo`) и `6–11 с` режиссёрских `music_moment` по BPM, headroom и FFmpeg.
 
 ---
 

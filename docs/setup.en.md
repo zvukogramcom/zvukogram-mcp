@@ -186,7 +186,7 @@ Report the connection status, remaining quota, and the 2 returned tracks with du
 
 ---
 
-## Step 3. Tools & Sound-Design Workflow (MCP v2.0)
+## Step 3. Tools & Sound-Design Workflow (MCP v2.1)
 
 ### `search_audio`
 Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, `popularity_tier`, and a compact **`quota`** status block (`plan`, `charged`, `source`, `remaining`, `limit`, `max_limit`, `notice`), plus `moment_cue` in `usage="music_moment"` mode. Identical repeats within 5 minutes and empty searches cost **`0` quota** (the 5th identical repeat triggers `duplicate_loop`; follow `quota.notice.action`).
@@ -201,6 +201,12 @@ Semantic and acoustic search across **72,286** sound effects, **30,649** music t
 - `unpitched_only` *(boolean, `kind="sound"`)*: set `true` whenever layering SFX over music to exclude pitched chimes and bells
 - `bpm_min`, `bpm_max` *(`30..240`, music)*: tempo range with octave-multiple awareness (`0.5x / 1x / 2x`)
 - `min_duration_sec` *(`1..3600`)*: minimum track duration
+- `exclude_ids` *(MCP v2.1+, up to 50 integers)*: exclude previously returned `site_id` values to get fresh alternatives
+
+### `batch_search_audio` *(MCP v2.1+, Pro+ / Studio / Archive Pro)*
+Multi-scene SFX & music search in one MCP call (`scenes`: `1..20` search objects with optional `scene_id` and `timestamp_sec`, plus `deduplicate_tracks: true` by default to prevent repeating the same `site_id` across scenes).
+- Check `get_access.features.max_batch_scenes` (**Pro+** up to `8`, **Studio** up to `20`, **Archive Pro** up to `5`). Scenes beyond the plan cap are softly returned as `batch_limit_exceeded` (`charged: 0`).
+- Uses only `1` RPM token per batch; quota is charged per non-empty non-cached scene (5-minute repeats are free). On Guest, Free, and base Pro use `search_audio`.
 
 ### `get_download_url` *(MCP v2.0+)*
 Generates a short-lived (15 min) signed direct HTTP download URL (`mp3` default, `wav`, or `ogg`) for a `site_id` returned by `search_audio` (works with `curl`, `wget`, Python, and `ffmpeg`; supports `HEAD` and HTTP `Range 206`).
@@ -225,8 +231,10 @@ Paired numbers mean **per day / per subscription month** (daily quotas reset at 
 - On Archive Pro (`downloads.shared_with_search: true`), searches and downloads share one daily quota per section (`1,000/day`). Rate limits for search and download URLs are enforced independently.
 - If a Guest runs out of searches (`reason=guest_limit`) or downloads (`code=trial_limit`, `reason=guest_download_limit`), suggest connecting a Free Account API key (no need to wait for midnight).
 
-### Built-in Free Prompt: `sound_design_blueprint`
-Call `prompts/get` with `name="sound_design_blueprint"` (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) for a zero-quota spotting checklist, gesture-to-query table, and FFmpeg mixing formulas.
+### Built-in Free Prompts (`prompts/get`, 0 quota)
+- **`sound_design_blueprint`** (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) — spotting checklist, gesture-to-query table, and FFmpeg mixing formulas.
+- **`script_to_audio_plan`** *(MCP v2.1+)* (`language`: `ru | en`, `mix_context`, `batch_enabled`: `yes | no`) — converts a video script/storyboard into a cue sheet and `batch_search_audio` / `search_audio` plan.
+- **`video_music_matcher`** *(MCP v2.1+)* (`genre`, `language`: `ru | en`, `mix_context`) — selects full background beds and `6–11s` directorial `music_moment` cues with BPM, headroom, and FFmpeg formulas.
 
 ---
 

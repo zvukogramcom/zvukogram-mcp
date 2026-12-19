@@ -2,6 +2,18 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [2.1.0] - 2026-12-19
+
+### Added
+- **New tool `batch_search_audio(scenes, deduplicate_tracks = true)`** — multi-scene SFX & music search in one MCP call (`Archive Pro`: up to `5` scenes, `Pro+`: up to `8` scenes, `Studio`: up to `20` scenes; `Guest`, `Free`, and base `Pro` return `pro_required` / `batch_requires_pro_plus`).
+  - Automatic cross-scene track deduplication (`deduplicate_tracks: true`), `scene_id` / `timestamp_sec` passthrough, single RPM token per batch, 5-minute free repeat caching per scene, and soft `batch_limit_exceeded` truncation without failing the call.
+- **New parameter `exclude_ids` on `search_audio`** — skip up to 50 previously returned `site_id` values to fetch fresh alternatives cleanly.
+- **2 new free built-in MCP prompts** (in addition to `sound_design_blueprint`):
+  - `script_to_audio_plan` (`language`, `mix_context`, `batch_enabled`) — turns a video script/storyboard into a structured scene spotting table and `batch_search_audio` / `search_audio` plan.
+  - `video_music_matcher` (`genre`, `language`, `mix_context`) — selects full background beds (`music_under_vo` / `music_solo`) and `6–11s` directorial `music_moment` cues with BPM, headroom, and FFmpeg formulas.
+- **`features.max_batch_scenes`** added to `get_access`.
+- Synced expanded separate Guest (`50/20` one-time) and Free (`50/20` daily) MCP search & download quotas across all docs, manifests, and skills.
+
 ## [2.0.0] - 2026-12-19
 
 ### Added

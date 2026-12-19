@@ -9,7 +9,8 @@ Use this skill whenever you need to find sound effects (SFX), background music, 
 
 ## 1. Available MCP Tools & Prompts
 
-- **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features` (`max_results_per_search`, `priority_queue`), rate limits, remaining searches (daily & monthly), and separate `downloads` quotas across all tiers.
+- **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features` (`max_results_per_search`, `max_batch_scenes`, `priority_queue`), rate limits, remaining searches (daily & monthly), and separate `downloads` quotas across all tiers.
+- **`batch_search_audio`** *(MCP v2.1+, Pro+ `8` / Studio `20` / Archive Pro `5` scenes)* — search SFX & music for multiple scenes in a single MCP call (`scenes[]` with optional `scene_id` / `timestamp_sec`, `deduplicate_tracks: true` default so identical transitions never duplicate the same `site_id`, `1` RPM token per batch, 5-min free repeats, soft `batch_limit_exceeded`).
 - **`get_download_url`** *(MCP v2.0+)* — get a 15-min signed direct download URL (`site_id`, `format`: `"mp3"` | `"wav"` | `"ogg"`) **only for final picked tracks** (quota is charged on URL issuance). Works on all tiers: Guest `50/20` one-time (separate from site), Free `50/20` daily (separate from site), Pro/Pro+/Studio per plan; same-day repeats (`site_id + format`) cost `0` quota (`repeat_free`). Check `downloads.remaining` / `downloads.daily_remaining` / `downloads.monthly_remaining` via `get_access`.
 - **Quota hygiene (MCP v2.0+):** reuse returned items; identical repeats within 5 minutes and empty searches cost `0` quota (5th identical repeat triggers `duplicate_loop`); `limit` is gently capped by plan (Guest `3`, Free/Pro `5`, Pro+/Studio `10`); always follow `quota.notice.action`.
 - **`search_audio`** — search **72,000+ SFX**, **30,000+ music tracks**, and **4,200+ curated directorial music moments**.
@@ -26,7 +27,11 @@ Use this skill whenever you need to find sound effects (SFX), background music, 
   - `unpitched_only` *(boolean, for `kind="sound"`)*: **always set `true` when layering SFX over background music** to exclude tonal chimes, bells, and alerts.
   - `bpm_min`, `bpm_max` *(music, `30..240`)*: tempo range (automatically accounts for `0.5x / 1x / 2x` octave multiples).
   - `min_duration_sec` *(`1..3600`)*: minimum audio duration in seconds.
-- **`sound_design_blueprint`** *(built-in free prompt, 0 quota)* — call `prompts/get` with `style` (`ui_showcase | talking_head | fairytale | promo`), `language` (`ru | en`), and `mix_context` (`with_vo | promo_short_vo | no_vo_reel`) for a full spotting & mixing checklist.
+  - `exclude_ids` *(MCP v2.1+, up to 50 integers)*: skip previously returned `site_id` values to fetch fresh alternatives cleanly.
+- **Built-in free prompts (`prompts/get`, 0 quota):**
+  - `sound_design_blueprint` (`style`, `language`, `mix_context`) — full spotting & mixing checklist.
+  - `script_to_audio_plan` *(v2.1+)* (`language`, `mix_context`, `batch_enabled`) — script-to-cue-sheet & batch search blueprint.
+  - `video_music_matcher` *(v2.1+)* (`genre`, `language`, `mix_context`) — background bed + `6–11s` `music_moment` selection workflow.
 
 ---
 

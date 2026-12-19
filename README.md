@@ -114,7 +114,7 @@ And optionally install the sound-design skill [`skills/zvukogram-audio/SKILL.md`
 
 ---
 
-## Tools & Built-in Prompt
+## Tools & Built-in Prompts
 
 ### 1. `search_audio`
 
@@ -132,8 +132,20 @@ Semantic & acoustic search across **72,286** sound effects, **30,649** music tra
 | `unpitched_only` | `boolean` | For `kind="sound"`: exclude tonal chimes/bells/alerts so only dry non-tonal foley safe over background music is returned. |
 | `bpm_min`, `bpm_max` | `integer` (`30..240`) | Tempo range for music (automatically accounts for `0.5× / 1× / 2×` octave multiples). |
 | `min_duration_sec` | `number` (`1..3600`) | Minimum duration in seconds. |
+| `exclude_ids` *(v2.1+)* | `integer[]` (up to `50`) | Skip previously returned `site_id` values to fetch fresh alternatives cleanly. |
 
-### 2. `get_download_url` *(MCP v2.0+)*
+### 2. `batch_search_audio` *(MCP v2.1+, Pro+ / Studio / Archive Pro)*
+
+Search SFX and music for **up to 20 scenes in a single MCP call** (consumes only `1` RPM rate-limit token per batch; quota is charged per non-empty non-cached scene; identical scene repeats within 5 minutes cost `0` quota).
+
+| Parameter | Type | Description |
+|---|---|---|
+| `scenes` *(required)* | `object[]` (`1..20`) | Array of scene search items with all `search_audio` parameters plus optional `scene_id` and `timestamp_sec` echoed back in results. |
+| `deduplicate_tracks` | `boolean` (default `true`) | Automatically excludes already-picked `site_id` values from subsequent scenes in the same batch so identical transitions never repeat the same sample. |
+
+- Per-plan batch cap (`get_access.features.max_batch_scenes`): **Pro+** up to `8` scenes, **Studio** up to `20` scenes, **Archive Pro** up to `5` scenes. Excess scenes are returned softly with `status: "batch_limit_exceeded"` (`charged: 0`). Guest, Free, and base Pro use `search_audio` sequentially.
+
+### 3. `get_download_url` *(MCP v2.0+)*
 
 Generate a short-lived (**15 min**) HMAC-signed direct HTTP download URL (`mp3`, `wav`, or `ogg`) for any catalog track returned by `search_audio` — works directly with `curl`, `wget`, Python, Node, and `ffmpeg` (supports `HEAD` and HTTP `Range 206`).
 
@@ -144,13 +156,15 @@ Generate a short-lived (**15 min**) HMAC-signed direct HTTP download URL (`mp3`,
 
 - Works within your tier's download quota (**Guest**: `50` SFX + `20` music one-time, separate from site; **Free**: `50` SFX + `20` music/day, separate from site; **Pro / Pro+ / Studio**: shared daily & monthly download quotas with the site, separate from MCP searches). Quota is charged when the link is issued; repeating the same `(site_id, format)` until midnight MSK costs **`0` quota** (`repeat_free`). Request direct URLs only for final picked tracks.
 
-### 3. `get_access`
+### 4. `get_access`
 
-Free (`0` quota) check returning your active tier (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, daily & monthly search quotas, separate `downloads` quotas across all tiers, and reset timestamps. *(In MCP v2.0+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
+Free (`0` quota) check returning your active tier (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features` (including `max_results_per_search` and `max_batch_scenes`), rate limits, daily & monthly search quotas, separate `downloads` quotas across all tiers, and reset timestamps. *(In MCP v2.0+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
 
-### 4. Built-in Prompt: `sound_design_blueprint`
+### 5. Built-in Free Prompts (`prompts/get`, 0 quota)
 
-Free (`0` quota) MCP prompt (`prompts/get`) returning a complete spotting checklist, gesture-to-query mapping table, and FFmpeg mixing formulas tailored to `style` (`ui_showcase | talking_head | fairytale | promo`), `language` (`ru | en`), and `mix_context` (`with_vo | promo_short_vo | no_vo_reel`).
+- **`sound_design_blueprint`** (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) — full spotting checklist, gesture-to-query mapping table, and FFmpeg mixing formulas.
+- **`script_to_audio_plan`** *(v2.1+)* (`language`: `ru | en`, `mix_context`, `batch_enabled`: `yes | no`) — converts a video script or storyboard into a structured cue sheet and `batch_search_audio` / `search_audio` workflow.
+- **`video_music_matcher`** *(v2.1+)* (`genre`, `language`: `ru | en`, `mix_context`) — step-by-step workflow for picking full background beds and `6–11s` directorial `music_moment` cuts with BPM, headroom, and FFmpeg formulas.
 
 ---
 
@@ -222,13 +236,13 @@ npm run test:live
 
 ## Quotas & Pricing
 
-| Tier | SFX Search | Music Search | SFX Downloads | Music Downloads | Max `limit` | Rate Limit (RPM / burst) |
-|---|---:|---:|---:|---:|---:|---:|
-| **Guest** (no key) | 50 one-time | 20 one-time | 50 one-time | 20 one-time | 3 | 6 / 4 |
-| **Free Account** ([API key](https://zvukogram.com/profile/)) | **50 / day** | **20 / day** | **50 / day** | **20 / day** | 5 | 12 / 6 |
-| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
-| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 500 / 5,000 | 150 / 2,000 | 10 | 40 / 12 |
-| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 1,500 / 15,000 | 500 / 5,000 | 10 | 60 / 20 (priority) |
+| Tier | SFX Search | Music Search | SFX Downloads | Music Downloads | Max `limit` | Batch scenes | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Guest** (no key) | 50 one-time | 20 one-time | 50 one-time | 20 one-time | 3 | — | 6 / 4 |
+| **Free Account** ([API key](https://zvukogram.com/profile/)) | **50 / day** | **20 / day** | **50 / day** | **20 / day** | 5 | — | 12 / 6 |
+| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 150 / 1,500 | 50 / 500 | 5 | — *(Archive: 5)* | 20 / 8 |
+| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 500 / 5,000 | 150 / 2,000 | 10 | **8** | 40 / 12 |
+| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 1,500 / 15,000 | 500 / 5,000 | 10 | **20** | 60 / 20 (priority) |
 
 - Paired numbers mean **per day / per subscription month** (daily resets at `00:00 MSK`). Always rely on `get_access` for the user's live balances (`downloads.remaining`, `downloads.monthly_remaining`, `downloads.period`).
 - Identical search repeats within 5 minutes, empty results, server errors, and same-day repeat downloads (`site_id + format`) cost **`0` quota**.
