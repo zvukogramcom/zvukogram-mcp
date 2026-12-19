@@ -1,6 +1,6 @@
 {
   "name": "@zvukogram/mcp",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Official Zvukogram Audio MCP — semantic & acoustic search across 72,000+ sound effects, 30,000+ music tracks, and 4,200+ directorial music moments with mix hints and zero-dependency stdio bridge.",
   "license": "MIT",
   "author": "Zvukogram <support@zvukogram.com>",
@@ -24,6 +24,8 @@
     ".claude-plugin/",
     ".mcp.json",
     "server.json",
+    "smithery.yaml",
+    "glama.json",
     "README.md",
     "README.ru.md",
     "CHANGELOG.md",

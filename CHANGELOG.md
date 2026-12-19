@@ -2,6 +2,13 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [1.7.0] - 2026-12-19
+
+### Added
+- Support & documentation for live Zvukogram MCP **v1.7.0** quota & loop-protection features: compact `quota` status in every `search_audio` response, free (`0` quota) identical repeats within 5 minutes and empty searches, `duplicate_loop` guard on the 5th identical repeat, `quota.notice.action` guidance, and rate limits in `get_access`.
+- Directory manifests for MCP marketplaces: `smithery.yaml` (Smithery) and `glama.json` (Glama).
+- Updated `server.json`, `.claude-plugin/`, `README.md`, `README.ru.md`, `docs/setup.md`, `docs/setup.en.md`, and `skills/zvukogram-audio/SKILL.md` to `v1.7.0`.
+
 ## [1.6.0] - 2026-12-18
 
 ### Added

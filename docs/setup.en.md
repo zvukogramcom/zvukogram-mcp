@@ -186,10 +186,10 @@ Report the connection status, remaining quota, and the 2 returned tracks with du
 
 ---
 
-## Step 3. Tools & Sound-Design Workflow (MCP v1.6)
+## Step 3. Tools & Sound-Design Workflow (MCP v1.7)
 
 ### `search_audio`
-Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, and `popularity_tier`, plus `moment_cue` in `usage="music_moment"` mode.
+Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, `popularity_tier`, and a compact **`quota`** status block, plus `moment_cue` in `usage="music_moment"` mode. Identical repeats within 5 minutes and empty searches cost **`0` quota** (the 5th identical repeat triggers `duplicate_loop`; follow `quota.notice.action`).
 
 - `kind`: `"sound"` or `"music"`
 - `query`: short concrete description of one acoustic image in one language (**3–6 words**, no negations, no mixed languages)

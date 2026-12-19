@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      zvukogramApiKey:
+        type: string
+        title: Zvukogram API Key (optional)
+        description: Optional personal or Pro API key from https://zvukogram.com/profile/. Leave empty for free guest access.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/zvukogram-mcp.js'],
+      env: config.zvukogramApiKey ? { ZVUKOGRAM_API_KEY: config.zvukogramApiKey } : {}
+    })
+  exampleConfig:
+    zvukogramApiKey: ""

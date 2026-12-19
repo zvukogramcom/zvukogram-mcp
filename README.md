@@ -135,7 +135,7 @@ Semantic & acoustic search across **72,286** sound effects, **30,649** music tra
 
 ### 2. `get_access`
 
-Free (`0` quota) check returning your active tier (`guest` / `free` / `pro`), limits, remaining searches, and reset timestamp.
+Free (`0` quota) check returning your active tier (`guest` / `free` / `pro`), rate limits, daily quotas, remaining searches, and reset timestamp. *(In MCP v1.7+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
 
 ### 3. Built-in Prompt: `sound_design_blueprint`
 
