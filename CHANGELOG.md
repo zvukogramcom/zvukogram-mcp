@@ -2,6 +2,15 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [2.0.0] - 2026-12-19
+
+### Added
+- **New tool `get_download_url(site_id, format = "mp3" | "wav" | "ogg")`** — generates a short-lived (15 min) HMAC-signed direct HTTP download URL (`/index.php?r=mcp/download&token=...`) with `HEAD`, HTTP `Range 206`, and on-demand `wav`/`ogg` conversion.
+- **Universal download quotas matching zvukogram.com**: works out of the box for **Guest** (`5` SFX + `5` music/day), **Free Account** (`12` SFX + `10` music/day), **Archive Pro** (`1,000`/day shared), and **Pro / Pro+ / Studio** (`150/50`, `500/200`, `2,000/1,000` per day — tracked independently from MCP searches). Repeating the same `(site_id, format)` on the same day costs `0` quota (`repeat_free`).
+- Dedicated download rate-limit bucket so downloading picked tracks right after a batch of searches never collides with search RPM limits.
+- `get_access` now returns `downloads` (`daily_limits` / `daily_remaining`) across all tiers (`guest`, `free`, `legacy`, `paid`, `test`).
+- Updated `server.json`, `.claude-plugin/`, `README.md`, `README.ru.md`, `docs/setup.md`, `docs/setup.en.md`, and `skills/zvukogram-audio/SKILL.md` to `v2.0.0`.
+
 ## [1.9.0] - 2026-12-19
 
 ### Added

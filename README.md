@@ -133,11 +133,22 @@ Semantic & acoustic search across **72,286** sound effects, **30,649** music tra
 | `bpm_min`, `bpm_max` | `integer` (`30..240`) | Tempo range for music (automatically accounts for `0.5× / 1× / 2×` octave multiples). |
 | `min_duration_sec` | `number` (`1..3600`) | Minimum duration in seconds. |
 
-### 2. `get_access`
+### 2. `get_download_url` *(MCP v2.0+)*
 
-Free (`0` quota) check returning your active tier (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, daily & monthly search quotas, separate `downloads` quotas, and reset timestamps. *(In MCP v1.9+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
+Generate a short-lived (**15 min**) HMAC-signed direct HTTP download URL (`mp3`, `wav`, or `ogg`) for any catalog track returned by `search_audio` — works directly with `curl`, `wget`, Python, Node, and `ffmpeg` (supports `HEAD` and HTTP `Range 206`).
 
-### 3. Built-in Prompt: `sound_design_blueprint`
+| Parameter | Type | Description |
+|---|---|---|
+| `site_id` *(required)* | `integer` (`>= 1`) | Catalog track ID from `search_audio` (`item.site_id`). |
+| `format` | `"mp3"` \| `"wav"` \| `"ogg"` | Audio format (`"mp3"` default, instant; `"wav"` and `"ogg"` prepared on demand). |
+
+- Works within your tier's daily download quota (**Guest**: `5` SFX + `5` music/day; **Free**: `12` SFX + `10` music/day; **Pro / Pro+ / Studio**: expanded daily & monthly download quotas tracked separately from MCP searches). Repeating the same `(site_id, format)` on the same day costs **`0` quota** (`repeat_free`).
+
+### 3. `get_access`
+
+Free (`0` quota) check returning your active tier (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, daily & monthly search quotas, separate `downloads` quotas across all tiers, and reset timestamps. *(In MCP v2.0+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
+
+### 4. Built-in Prompt: `sound_design_blueprint`
 
 Free (`0` quota) MCP prompt (`prompts/get`) returning a complete spotting checklist, gesture-to-query mapping table, and FFmpeg mixing formulas tailored to `style` (`ui_showcase | talking_head | fairytale | promo`), `language` (`ru | en`), and `mix_context` (`with_vo | promo_short_vo | no_vo_reel`).
 
@@ -211,16 +222,16 @@ npm run test:live
 
 ## Quotas & Pricing
 
-| Tier | SFX Search (day / month) | Music Search (day / month) | Max `limit` | Rate Limit (RPM / burst) |
-|---|---:|---:|---:|---:|
-| **Guest** (no key) | 75 one-time | 10 one-time | 3 | 6 / 4 |
-| **Free Account** ([API key](https://zvukogram.com/profile/)) | **20 / day** | **5 / day** | 5 | 12 / 6 |
-| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
-| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 10 | 40 / 12 |
-| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 10 | 60 / 20 (priority) |
+| Tier | SFX Search (day / mo) | Music Search (day / mo) | Downloads SFX / Music (day) | Max `limit` | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|---:|
+| **Guest** (no key) | 75 one-time | 10 one-time | **5 / 5** | 3 | 6 / 4 |
+| **Free Account** ([API key](https://zvukogram.com/profile/)) | **20 / day** | **5 / day** | **12 / 10** | 5 | 12 / 6 |
+| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 150 / 50 | 5 | 20 / 8 |
+| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 500 / 200 | 10 | 40 / 12 |
+| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 2,000 / 1,000 | 10 | 60 / 20 (priority) |
 
-- Identical repeats within 5 minutes (case/whitespace normalized), empty results, and server errors cost **`0` quota**.
-- Parallel agent tool-call batches are queued smoothly without `busy` errors.
+- Identical search repeats within 5 minutes, empty results, server errors, and same-day repeat downloads (`site_id + format`) cost **`0` quota**.
+- Parallel agent tool-call batches are queued smoothly without `busy` errors; downloads use an independent rate-limit bucket from search.
 
 ---
 

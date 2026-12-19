@@ -186,7 +186,7 @@ Report the connection status, remaining quota, and the 2 returned tracks with du
 
 ---
 
-## Step 3. Tools & Sound-Design Workflow (MCP v1.9)
+## Step 3. Tools & Sound-Design Workflow (MCP v2.0)
 
 ### `search_audio`
 Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, `popularity_tier`, and a compact **`quota`** status block (`plan`, `charged`, `source`, `remaining`, `limit`, `max_limit`, `notice`), plus `moment_cue` in `usage="music_moment"` mode. Identical repeats within 5 minutes and empty searches cost **`0` quota** (the 5th identical repeat triggers `duplicate_loop`; follow `quota.notice.action`).
@@ -202,17 +202,22 @@ Semantic and acoustic search across **72,286** sound effects, **30,649** music t
 - `bpm_min`, `bpm_max` *(`30..240`, music)*: tempo range with octave-multiple awareness (`0.5x / 1x / 2x`)
 - `min_duration_sec` *(`1..3600`)*: minimum track duration
 
+### `get_download_url` *(MCP v2.0+)*
+Generates a short-lived (15 min) signed direct HTTP download URL (`mp3`, `wav`, or `ogg`) for any catalog `site_id` returned by `search_audio` (works with `curl`, `wget`, Python, and `ffmpeg`; supports `HEAD` and HTTP `Range 206`). Available across all tiers within your daily download quota (Guest `5/5`, Free `12/10`, Pro/Pro+/Studio per plan); same-day repeats of `(site_id, format)` cost `0` quota (`repeat_free`).
+- `site_id` *(required)*: track ID from `search_audio` (`item.site_id`)
+- `format`: `"mp3"` *(default, instant)*, `"wav"`, or `"ogg"`
+
 ### `get_access`
-Returns plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, remaining searches (daily & monthly), separate `downloads` quotas, and reset times without consuming quota.
+Returns plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, remaining searches (daily & monthly), separate `downloads` quotas across all tiers, and reset times without consuming quota.
 
 ### Plans & Fair Quota Limits
-| Plan | SFX Search (day / month) | Music Search (day / month) | Max `limit` | Rate Limit (RPM / burst) |
-|---|---:|---:|---:|---:|
-| **Guest** (no key) | 75 one-time | 10 one-time | 3 | 6 / 4 |
-| **Free Account** (API key) | **20 / day** | **5 / day** | 5 | 12 / 6 |
-| **Pro** (299 ₽/mo) | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
-| **Pro+** (599 ₽/mo) | 500 / 5,000 | 200 / 3,000 | 10 | 40 / 12 |
-| **Studio** (1,490 ₽/mo) | 2,000 / 30,000 | 1,000 / 15,000 | 10 | 60 / 20 (priority) |
+| Plan | SFX Search (day / mo) | Music Search (day / mo) | Downloads SFX / Music (day) | Max `limit` | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|---:|
+| **Guest** (no key) | 75 one-time | 10 one-time | **5 / 5** | 3 | 6 / 4 |
+| **Free Account** (API key) | **20 / day** | **5 / day** | **12 / 10** | 5 | 12 / 6 |
+| **Pro** (299 ₽/mo) | 150 / 1,500 | 50 / 500 | 150 / 50 | 5 | 20 / 8 |
+| **Pro+** (599 ₽/mo) | 500 / 5,000 | 200 / 3,000 | 500 / 200 | 10 | 40 / 12 |
+| **Studio** (1,490 ₽/mo) | 2,000 / 30,000 | 1,000 / 15,000 | 2,000 / 1,000 | 10 | 60 / 20 (priority) |
 
 ### Built-in Free Prompt: `sound_design_blueprint`
 Call `prompts/get` with `name="sound_design_blueprint"` (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) for a zero-quota spotting checklist, gesture-to-query table, and FFmpeg mixing formulas.
