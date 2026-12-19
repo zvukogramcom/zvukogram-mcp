@@ -203,21 +203,27 @@ Semantic and acoustic search across **72,286** sound effects, **30,649** music t
 - `min_duration_sec` *(`1..3600`)*: minimum track duration
 
 ### `get_download_url` *(MCP v2.0+)*
-Generates a short-lived (15 min) signed direct HTTP download URL (`mp3`, `wav`, or `ogg`) for any catalog `site_id` returned by `search_audio` (works with `curl`, `wget`, Python, and `ffmpeg`; supports `HEAD` and HTTP `Range 206`). Available across all tiers within your daily download quota (Guest `5/5`, Free `12/10`, Pro/Pro+/Studio per plan); same-day repeats of `(site_id, format)` cost `0` quota (`repeat_free`).
-- `site_id` *(required)*: track ID from `search_audio` (`item.site_id`)
-- `format`: `"mp3"` *(default, instant)*, `"wav"`, or `"ogg"`
+Generates a short-lived (15 min) signed direct HTTP download URL (`mp3` default, `wav`, or `ogg`) for a `site_id` returned by `search_audio` (works with `curl`, `wget`, Python, and `ffmpeg`; supports `HEAD` and HTTP `Range 206`).
+- Show candidates with `page_url` first (or pick final tracks during automated editing) and request direct download URLs **only for chosen files**.
+- Quota is charged when the link is issued, even if the file is not fetched afterwards. Repeating the same `(site_id, format)` until midnight MSK is free (`repeat_free`); a different format counts separately.
+- For Guest and Free accounts, MCP download quotas are tracked separately from the website. On paid plans, website and agent share the plan's download quota (separate from MCP search quota).
 
 ### `get_access`
-Returns plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, remaining searches (daily & monthly), separate `downloads` quotas across all tiers, and reset times without consuming quota.
+Returns plan, features, rate limits, and remaining quotas without consuming quota. Before issuing download URLs, check `downloads.remaining` (fallback: `downloads.daily_remaining`) and `downloads.monthly_remaining` if present. If `downloads.period` is `"once"`, the allowance does not reset at midnight. `null` limit means unlimited; `0` remaining means exhausted.
 
 ### Plans & Fair Quota Limits
-| Plan | SFX Search (day / mo) | Music Search (day / mo) | Downloads SFX / Music (day) | Max `limit` | Rate Limit (RPM / burst) |
-|---|---:|---:|---:|---:|---:|
-| **Guest** (no key) | 75 one-time | 10 one-time | **5 / 5** | 3 | 6 / 4 |
-| **Free Account** (API key) | **20 / day** | **5 / day** | **12 / 10** | 5 | 12 / 6 |
-| **Pro** (299 ₽/mo) | 150 / 1,500 | 50 / 500 | 150 / 50 | 5 | 20 / 8 |
-| **Pro+** (599 ₽/mo) | 500 / 5,000 | 200 / 3,000 | 500 / 200 | 10 | 40 / 12 |
-| **Studio** (1,490 ₽/mo) | 2,000 / 30,000 | 1,000 / 15,000 | 2,000 / 1,000 | 10 | 60 / 20 (priority) |
+Paired numbers mean **per day / per subscription month** (daily quotas reset at `00:00 MSK`). Always rely on live `get_access` balances for the current user.
+
+| Plan | SFX Search | Music Search | SFX Downloads | Music Downloads | Max `limit` | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Guest** (no key) | 50 one-time | 20 one-time | 50 one-time | 20 one-time | 3 | 6 / 4 |
+| **Free Account** (API key) | **50 / day** | **20 / day** | **50 / day** | **20 / day** | 5 | 12 / 6 |
+| **Pro** (299 ₽/mo) | 150 / 1,500 | 50 / 500 | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
+| **Pro+** (599 ₽/mo) | 500 / 5,000 | 200 / 3,000 | 500 / 5,000 | 150 / 2,000 | 10 | 40 / 12 |
+| **Studio** (1,490 ₽/mo) | 2,000 / 30,000 | 1,000 / 15,000 | 1,500 / 15,000 | 500 / 5,000 | 10 | 60 / 20 (priority) |
+
+- On Archive Pro (`downloads.shared_with_search: true`), searches and downloads share one daily quota per section (`1,000/day`). Rate limits for search and download URLs are enforced independently.
+- If a Guest runs out of searches (`reason=guest_limit`) or downloads (`code=trial_limit`, `reason=guest_download_limit`), suggest connecting a Free Account API key (no need to wait for midnight).
 
 ### Built-in Free Prompt: `sound_design_blueprint`
 Call `prompts/get` with `name="sound_design_blueprint"` (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) for a zero-quota spotting checklist, gesture-to-query table, and FFmpeg mixing formulas.

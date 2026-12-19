@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Optional Zvukogram profile API key (https://zvukogram.com/profile/) for daily Free (20 SFX + 5 music/day) and Pro / Pro+ / Studio quotas. Omit for guest trial access.",
+          "description": "Optional Zvukogram profile API key (https://zvukogram.com/profile/) for daily Free (50 SFX + 20 music searches & downloads/day) and Pro / Pro+ / Studio quotas. Omit for guest trial access (50 SFX + 20 music).",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

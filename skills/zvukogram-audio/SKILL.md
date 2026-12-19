@@ -10,7 +10,7 @@ Use this skill whenever you need to find sound effects (SFX), background music, 
 ## 1. Available MCP Tools & Prompts
 
 - **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features` (`max_results_per_search`, `priority_queue`), rate limits, remaining searches (daily & monthly), and separate `downloads` quotas across all tiers.
-- **`get_download_url`** *(MCP v2.0+)* — get a 15-min signed direct download URL (`site_id`, `format`: `"mp3"` | `"wav"` | `"ogg"`) for any picked track from `search_audio`. Works on all tiers within daily download quotas (Guest `5/5`, Free `12/10`, Pro/Pro+/Studio per plan); same-day repeats cost `0` quota (`repeat_free`).
+- **`get_download_url`** *(MCP v2.0+)* — get a 15-min signed direct download URL (`site_id`, `format`: `"mp3"` | `"wav"` | `"ogg"`) **only for final picked tracks** (quota is charged on URL issuance). Works on all tiers: Guest `50/20` one-time (separate from site), Free `50/20` daily (separate from site), Pro/Pro+/Studio per plan; same-day repeats (`site_id + format`) cost `0` quota (`repeat_free`). Check `downloads.remaining` / `downloads.daily_remaining` / `downloads.monthly_remaining` via `get_access`.
 - **Quota hygiene (MCP v2.0+):** reuse returned items; identical repeats within 5 minutes and empty searches cost `0` quota (5th identical repeat triggers `duplicate_loop`); `limit` is gently capped by plan (Guest `3`, Free/Pro `5`, Pro+/Studio `10`); always follow `quota.notice.action`.
 - **`search_audio`** — search **72,000+ SFX**, **30,000+ music tracks**, and **4,200+ curated directorial music moments**.
   - `kind`: `"sound"` or `"music"`

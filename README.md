@@ -9,7 +9,7 @@
 ## Why Zvukogram Audio MCP?
 
 - **Hosted Streamable HTTP (`https://zvukogram.com/mcp/`)** — connect in one command or JSON snippet with zero local setup.
-- **Guest access out of the box** — no API key required to try (`75` SFX + `10` music trial searches); add an optional key from [zvukogram.com/profile](https://zvukogram.com/profile/) for account or Pro quotas.
+- **Guest access out of the box** — no API key required to try (`50` SFX + `20` music trial searches and `50` SFX + `20` music trial downloads); add an optional key from [zvukogram.com/profile](https://zvukogram.com/profile/) for daily Free (`50/20`) or Pro / Pro+ / Studio quotas.
 - **Built for real video mixes, not just filename search** — every result includes `audio_profile` (acoustic traits, `is_pitched`, `sfx_headroom`), `mix_hint` (silence trim `trim_lead_ms`, peak alignment `peak_offset_ms`, vocal-pocket EQ, sidechain filters, gain bounds), `category`, `downloads`, and `popularity_tier`.
 - **Directorial Music Moments (`usage="music_moment"`)** — find exact **6–11s dramatic turns** inside full tracks (cliffhanger cut, drop impact, intrigue pulse, rock transition, triumphant reveal) with ready-to-run `ffmpeg_cut`, `ffmpeg_fade`, and `peak_align` timestamps.
 - **Zero-dependency `stdio` bridge included** — for Claude Desktop or any `stdio`-only MCP client, run directly from GitHub with `npx -y github:zvukogramcom/zvukogram-mcp` (Node.js ≥ 18).
@@ -142,7 +142,7 @@ Generate a short-lived (**15 min**) HMAC-signed direct HTTP download URL (`mp3`,
 | `site_id` *(required)* | `integer` (`>= 1`) | Catalog track ID from `search_audio` (`item.site_id`). |
 | `format` | `"mp3"` \| `"wav"` \| `"ogg"` | Audio format (`"mp3"` default, instant; `"wav"` and `"ogg"` prepared on demand). |
 
-- Works within your tier's daily download quota (**Guest**: `5` SFX + `5` music/day; **Free**: `12` SFX + `10` music/day; **Pro / Pro+ / Studio**: expanded daily & monthly download quotas tracked separately from MCP searches). Repeating the same `(site_id, format)` on the same day costs **`0` quota** (`repeat_free`).
+- Works within your tier's download quota (**Guest**: `50` SFX + `20` music one-time, separate from site; **Free**: `50` SFX + `20` music/day, separate from site; **Pro / Pro+ / Studio**: shared daily & monthly download quotas with the site, separate from MCP searches). Quota is charged when the link is issued; repeating the same `(site_id, format)` until midnight MSK costs **`0` quota** (`repeat_free`). Request direct URLs only for final picked tracks.
 
 ### 3. `get_access`
 
@@ -222,14 +222,15 @@ npm run test:live
 
 ## Quotas & Pricing
 
-| Tier | SFX Search (day / mo) | Music Search (day / mo) | Downloads SFX / Music (day) | Max `limit` | Rate Limit (RPM / burst) |
-|---|---:|---:|---:|---:|---:|
-| **Guest** (no key) | 75 one-time | 10 one-time | **5 / 5** | 3 | 6 / 4 |
-| **Free Account** ([API key](https://zvukogram.com/profile/)) | **20 / day** | **5 / day** | **12 / 10** | 5 | 12 / 6 |
-| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 150 / 50 | 5 | 20 / 8 |
-| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 500 / 200 | 10 | 40 / 12 |
-| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 2,000 / 1,000 | 10 | 60 / 20 (priority) |
+| Tier | SFX Search | Music Search | SFX Downloads | Music Downloads | Max `limit` | Rate Limit (RPM / burst) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Guest** (no key) | 50 one-time | 20 one-time | 50 one-time | 20 one-time | 3 | 6 / 4 |
+| **Free Account** ([API key](https://zvukogram.com/profile/)) | **50 / day** | **20 / day** | **50 / day** | **20 / day** | 5 | 12 / 6 |
+| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 150 / 1,500 | 50 / 500 | 5 | 20 / 8 |
+| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 500 / 5,000 | 150 / 2,000 | 10 | 40 / 12 |
+| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 1,500 / 15,000 | 500 / 5,000 | 10 | 60 / 20 (priority) |
 
+- Paired numbers mean **per day / per subscription month** (daily resets at `00:00 MSK`). Always rely on `get_access` for the user's live balances (`downloads.remaining`, `downloads.monthly_remaining`, `downloads.period`).
 - Identical search repeats within 5 minutes, empty results, server errors, and same-day repeat downloads (`site_id + format`) cost **`0` quota**.
 - Parallel agent tool-call batches are queued smoothly without `busy` errors; downloads use an independent rate-limit bucket from search.
 
