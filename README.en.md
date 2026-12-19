@@ -10,7 +10,7 @@
 
 [![Digital Audio Fingerprint — How Zvukogram MCP Searches Sound](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.webp)](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)
 
-> ▶ **[Watch 1080p MP4](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)** · **[Watch with interactive track cue timestamps on zvukogram.com/mcp/#examples](https://zvukogram.com/mcp/#examples)**
+> ▶ **[Watch HD MP4](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)** · **[Watch with interactive track cue timestamps on zvukogram.com/mcp/#examples](https://zvukogram.com/mcp/#examples)**
 >
 > Explains the 3-layer acoustic fingerprint (`LAION-CLAP 512D + MiniLM 384D + 8 perceptual axes`), `Anti-Harshness Gate`, and live track auditions (`#73722`, `#102977`, `#91661`). Scored 100% via Zvukogram MCP.
 

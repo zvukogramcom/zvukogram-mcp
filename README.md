@@ -10,7 +10,7 @@
 
 [![Цифровой слепок — как Звукограм MCP ищет звук](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.webp)](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)
 
-> ▶ **[Смотреть ролик в 1080p (MP4)](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)** · **[Открыть с интерактивными таймкодами треков на zvukogram.com/mcp/#examples](https://zvukogram.com/mcp/#examples)**
+> ▶ **[Смотреть ролик (HD MP4)](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)** · **[Открыть с интерактивными таймкодами треков на zvukogram.com/mcp/#examples](https://zvukogram.com/mcp/#examples)**
 >
 > Как работает 3-слойный цифровой слепок (`LAION-CLAP 512D + MiniLM 384D + 8 перцептивных осей`), фильтр резких частот `Anti-Harshness Gate` и живые прослушки найденных треков (`#73722`, `#102977`, `#91661`). Сам ролик на 100% озвучен через Звукограм MCP.
 
