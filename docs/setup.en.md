@@ -186,7 +186,7 @@ Report the connection status, remaining quota, and the 2 returned tracks with du
 
 ---
 
-## Step 3. Tools & Sound-Design Workflow (MCP v1.8)
+## Step 3. Tools & Sound-Design Workflow (MCP v1.9)
 
 ### `search_audio`
 Semantic and acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments. Each result includes `audio_profile`, `mix_hint` (fades, silence trim, gain, EQ pocket, sidechain filter), `category`, `downloads`, `popularity_tier`, and a compact **`quota`** status block (`plan`, `charged`, `source`, `remaining`, `limit`, `max_limit`, `notice`), plus `moment_cue` in `usage="music_moment"` mode. Identical repeats within 5 minutes and empty searches cost **`0` quota** (the 5th identical repeat triggers `duplicate_loop`; follow `quota.notice.action`).
@@ -203,7 +203,7 @@ Semantic and acoustic search across **72,286** sound effects, **30,649** music t
 - `min_duration_sec` *(`1..3600`)*: minimum track duration
 
 ### `get_access`
-Returns plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `features`, rate limits, remaining searches (daily & monthly), and reset times without consuming quota.
+Returns plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features`, rate limits, remaining searches (daily & monthly), separate `downloads` quotas, and reset times without consuming quota.
 
 ### Plans & Fair Quota Limits
 | Plan | SFX Search (day / month) | Music Search (day / month) | Max `limit` | Rate Limit (RPM / burst) |

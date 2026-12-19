@@ -2,6 +2,15 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [1.9.0] - 2026-12-19
+
+### Added
+- Native integration with the live Zvukogram tariff engine (`Pro`, `Pro+`, `Studio`) — independent daily and monthly MCP search counters (`mcp_sound`, `mcp_music`) separated from track download quotas (`sound`, `music`).
+- Enriched `get_access` response with `plan_title`, `tariff_mode` (`paid | test | legacy | free | guest`), `monthly`, and separate `downloads` quotas.
+- Clean handling of unlimited (`null` / `∞`) and disabled (`0` → `plan_feature_disabled`) plan resources, plus mid-flight plan-switch recovery (`plan_changed` → `action: "retry"`).
+- Scope-aware 5-minute deduplication so switching plans or testing tiers never hits stale cached responses.
+- Updated `server.json`, `.claude-plugin/`, `README.md`, `README.ru.md`, `docs/setup.md`, `docs/setup.en.md`, and `skills/zvukogram-audio/SKILL.md` to `v1.9.0`.
+
 ## [1.8.0] - 2026-12-19
 
 ### Added

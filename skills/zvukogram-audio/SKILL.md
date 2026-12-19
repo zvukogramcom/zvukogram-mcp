@@ -9,8 +9,8 @@ Use this skill whenever you need to find sound effects (SFX), background music, 
 
 ## 1. Available MCP Tools & Prompts
 
-- **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `features` (`max_results_per_search`, `priority_queue`), rate limits, and remaining searches.
-- **Quota hygiene (MCP v1.8+):** reuse returned items; identical repeats within 5 minutes and empty searches cost `0` quota (5th identical repeat triggers `duplicate_loop`); `limit` is gently capped by plan (Guest `3`, Free/Pro `5`, Pro+/Studio `10`); always follow `quota.notice.action`.
+- **`get_access`** *(0 quota)* — check current plan (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features` (`max_results_per_search`, `priority_queue`), rate limits, remaining searches (daily & monthly), and separate `downloads` quotas.
+- **Quota hygiene (MCP v1.9+):** reuse returned items; identical repeats within 5 minutes and empty searches cost `0` quota (5th identical repeat triggers `duplicate_loop`); `limit` is gently capped by plan (Guest `3`, Free/Pro `5`, Pro+/Studio `10`); always follow `quota.notice.action`.
 - **`search_audio`** — search **72,000+ SFX**, **30,000+ music tracks**, and **4,200+ curated directorial music moments**.
   - `kind`: `"sound"` or `"music"`
   - `query`: **3–6 concrete words in a single language** describing one acoustic image. Do not mix languages or use negations (e.g., avoid `"no hiss"`).
