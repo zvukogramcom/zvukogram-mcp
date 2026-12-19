@@ -1,35 +1,45 @@
-# Zvukogram Audio MCP
+# Звукограм Audio MCP
 
-**Semantic & acoustic search across 72,000+ sound effects, 30,000+ background music tracks, and 4,200+ directorial music moments — built for AI video editors and sound-design agents.**
+**Семантический и акустический поиск по 72 286 звуковым эффектам, 30 649 музыкальным трекам и 4 241 режиссёрскому музыкальному моменту — для AI-агентов видеомонтажа и саунд-дизайна.**
 
-[Русская версия (README.ru.md)](./README.ru.md) · [Live Showcase & Docs](https://zvukogram.com/mcp/) · [Agent Setup (EN)](./docs/setup.en.md) · [Agent Setup (RU)](./docs/setup.md) · [Agent Skill](./skills/zvukogram-audio/SKILL.md)
-
----
-
-## Why Zvukogram Audio MCP?
-
-- **Hosted Streamable HTTP (`https://zvukogram.com/mcp/`)** — connect in one command or JSON snippet with zero local setup.
-- **Guest access out of the box** — no API key required to try (`50` SFX + `20` music trial searches and `50` SFX + `20` music trial downloads); add an optional key from [zvukogram.com/profile](https://zvukogram.com/profile/) for daily Free (`50/20`) or Pro / Pro+ / Studio quotas.
-- **Built for real video mixes, not just filename search** — every result includes `audio_profile` (acoustic traits, `is_pitched`, `sfx_headroom`), `mix_hint` (silence trim `trim_lead_ms`, peak alignment `peak_offset_ms`, vocal-pocket EQ, sidechain filters, gain bounds), `category`, `downloads`, and `popularity_tier`.
-- **Directorial Music Moments (`usage="music_moment"`)** — find exact **6–11s dramatic turns** inside full tracks (cliffhanger cut, drop impact, intrigue pulse, rock transition, triumphant reveal) with ready-to-run `ffmpeg_cut`, `ffmpeg_fade`, and `peak_align` timestamps.
-- **Zero-dependency `stdio` bridge included** — for Claude Desktop or any `stdio`-only MCP client, run directly from GitHub with `npx -y github:zvukogramcom/zvukogram-mcp` (Node.js ≥ 18).
-- **Drop-in Agent Skill (`SKILL.md`)** — teaches AI agents visual-event spotting, tonal-clash prevention (`unpitched_only: true`), and 3 proven FFmpeg mixing architectures (`with_vo`, `promo_short_vo`, `no_vo_reel`).
+[English version (README.en.md)](./README.en.md) · [Витрина и документация на сайте](https://zvukogram.com/mcp/) · [Инструкция для AI-агентов (RU)](./docs/setup.md) · [Скилл для агентов (SKILL.md)](./skills/zvukogram-audio/SKILL.md)
 
 ---
 
-## Quick Start
+## Как устроен поиск Звукограм MCP (видео, 85 с)
 
-### Option 1: Direct Streamable HTTP (Recommended)
+[![Цифровой слепок — как Звукограм MCP ищет звук](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.webp)](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)
 
-Works natively in **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, **Windsurf**, **VS Code / GitHub Copilot**, **OpenClaw**, **OpenCode**, **Gemini CLI**, **Kimi Code**, **Cline**, **Roo Code**, **Zed**, **n8n**, and **Make**.
+> ▶ **[Смотреть ролик в 1080p (MP4)](https://zvukogram.com/assets/mcp/media/00_mcp_search_explainer.mp4)** · **[Открыть с интерактивными таймкодами треков на zvukogram.com/mcp/#examples](https://zvukogram.com/mcp/#examples)**
+>
+> Как работает 3-слойный цифровой слепок (`LAION-CLAP 512D + MiniLM 384D + 8 перцептивных осей`), фильтр резких частот `Anti-Harshness Gate` и живые прослушки найденных треков (`#73722`, `#102977`, `#91661`). Сам ролик на 100% озвучен через Звукограм MCP.
+
+---
+
+## Зачем нужен Звукограм Audio MCP?
+
+- **Готовый Streamable HTTP (`https://zvukogram.com/mcp/`)** — подключается одной командой или JSON-фрагментом без локальной установки и баз данных.
+- **Гостевой доступ сразу из коробки** — ключ не нужен, чтобы попробовать (`50` поисков SFX + `20` музыки и `50` скачиваний SFX + `20` музыки разово); опциональный ключ из [zvukogram.com/profile](https://zvukogram.com/profile/) открывает ежедневные лимиты Free (`50/20`) и тарифов Pro / Pro+ / Studio.
+- **Заточен под реальное сведение видео** — каждый трек приходит с `audio_profile` (акустический профиль, `is_pitched`, `sfx_headroom`), `mix_hint` (обрезка тишины `trim_lead_ms`, выравнивание пика `peak_offset_ms`, EQ-карман под голос, фильтры сайдчейна, потолок гейна), `category`, `downloads` и `popularity_tier`.
+- **Режиссёрские музыкальные моменты (`usage="music_moment"`)** — точечный поиск **6–11 с драматургических участков** внутри треков (клиффхэнгер, дроп, интрига, рок-переход, торжественное раскрытие) с готовыми `ffmpeg_cut`, `ffmpeg_fade` и точными таймкодами `peak_align`.
+- **Встроенный `stdio`-бридж без зависимостей** — для Claude Desktop и любых клиентов без поддержки Remote Streamable HTTP запускается напрямую с GitHub через `npx -y github:zvukogramcom/zvukogram-mcp` (Node.js ≥ 18, 0 зависимостей).
+- **Готовый агентский скилл (`SKILL.md`)** — обучает AI-агента споттингу по визуальным событиям, защите от тональных конфликтов (`unpitched_only: true`) и трём проверенным схемам сведения в FFmpeg (`with_vo`, `promo_short_vo`, `no_vo_reel`).
+
+---
+
+## Быстрый старт
+
+### Вариант 1: Прямое подключение по Streamable HTTP (рекомендуется)
+
+Работает нативно в **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, **Windsurf**, **VS Code / GitHub Copilot**, **OpenClaw**, **OpenCode**, **Gemini CLI**, **Kimi Code**, **Cline**, **Roo Code**, **Zed**, **n8n** и **Make**.
 
 #### Claude Code
 ```bash
 claude mcp add --transport http zvukogram https://zvukogram.com/mcp/
 ```
-With an optional API key:
+С опциональным API-ключом из профиля:
 ```bash
-claude mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-API-Key: YOUR_KEY"
+claude mcp add --transport http zvukogram https://zvukogram.com/mcp/ --header "X-API-Key: ВАШ_КЛЮЧ"
 ```
 
 #### OpenAI Codex
@@ -71,13 +81,13 @@ codex mcp add zvukogram --url https://zvukogram.com/mcp/
 }
 ```
 
-> Ready-to-copy config files for every client (including OpenCode, OpenClaw, Gemini CLI, and Codex TOML) are in [`configs/`](./configs/) and [`docs/setup.en.md`](./docs/setup.en.md).
+> Готовые конфиги для всех клиентов (включая OpenCode, OpenClaw, Gemini CLI и Codex TOML) лежат в папке [`configs/`](./configs/) и в [`docs/setup.md`](./docs/setup.md).
 
 ---
 
-### Option 2: Zero-Dependency `stdio` Bridge (Claude Desktop & stdio-only clients)
+### Вариант 2: Локальный `stdio`-бридж (для Claude Desktop и `stdio`-клиентов)
 
-If your MCP client only supports local `stdio` servers (e.g. Claude Desktop), run the official bridge directly from GitHub via `npx` (requires **Node.js ≥ 18**, **0 npm dependencies**):
+Если клиент поддерживает только локальный `stdio`, подключи официальный 0-dep бридж напрямую с GitHub (нужен **Node.js ≥ 18**):
 
 ```json
 {
@@ -93,163 +103,165 @@ If your MCP client only supports local `stdio` servers (e.g. Claude Desktop), ru
 }
 ```
 
-*(Leave `ZVUKOGRAM_API_KEY` empty for guest mode, or set your key from [zvukogram.com/profile](https://zvukogram.com/profile/).)*
+*(Для гостевого режима оставь `ZVUKOGRAM_API_KEY` пустым или убери блок `env`. Ключ можно получить в [профиле Звукограма](https://zvukogram.com/profile/).)*
 
-Or clone locally and run with `node`:
+Или скачай репозиторий локально и проверь соединение бесплатной командой:
 ```bash
 git clone https://github.com/zvukogramcom/zvukogram-mcp.git
 cd zvukogram-mcp
-npm run check   # Free health & quota check (0 quota consumed)
+npm run check   # Бесплатная проверка подключения и квоты (0 расхода)
 ```
 
 ---
 
-### Option 3: Let Your AI Agent Install It Automatically
+### Вариант 3: Передать инструкцию самому AI-агенту
 
-Hand your coding agent one of the setup guides:
-- English: `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.en.md`
-- Russian: `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.md` (mirror of `https://zvukogram.com/assets/mcp/setup.md`)
+Просто отправь своему агенту ссылку на инструкцию:
+- Русский (GitHub): `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.md`
+- Русский (сайт Звукограма): `https://zvukogram.com/assets/mcp/setup.md`
+- English (GitHub): `https://raw.githubusercontent.com/zvukogramcom/zvukogram-mcp/main/docs/setup.en.md`
 
-And optionally install the sound-design skill [`skills/zvukogram-audio/SKILL.md`](./skills/zvukogram-audio/SKILL.md) (or add this repository as a Claude Code plugin via `.claude-plugin/`).
+Чтобы агент сразу знал правила споттинга и сведения, подключи скилл [`skills/zvukogram-audio/SKILL.md`](./skills/zvukogram-audio/SKILL.md) (или установи репозиторий как плагин через `.claude-plugin/`).
 
 ---
 
-## Tools & Built-in Prompts
+## Инструменты и встроенные промпты
 
 ### 1. `search_audio`
 
-Semantic & acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments.
+Семантический и акустический поиск по **72 286** SFX, **30 649** музыкальным трекам и **4 241** режиссёрскому моменту.
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 |---|---|---|
-| `kind` *(required)* | `"sound"` \| `"music"` | Sound effects (`sound`) or background music / music moments (`music`). |
-| `query` *(required)* | `string` (1–400 chars) | Short concrete description of one acoustic image (**3–6 words** in a single language, no negations). Works in both Russian and English. |
-| `limit` | `integer` (`1..10`, default `3`) | Number of results to return (gently capped by plan without errors: Guest `3`, Free / Pro `5`, Pro+ / Studio `10`). |
-| `usage` | `enum` | Role in the edit: `ambience_bed`, `foley_action`, `transition`, `ui_accent`, `music_under_vo`, `music_solo`, **`music_moment`**. |
-| `moment_role` | `enum` | Optional editorial role for `kind="music"` + `usage="music_moment"`: `cliffhanger_cut`, `drop_impact`, `triumph_reveal`, `breakdown_suspense`, `intro_hook`, `emotional_swell`, `outro_resolve`, `break_transition`, `hero_riff_solo`, `intrigue_pulse`, `buildup_riser`, `calm_breathing`, `unexpected_twist`. |
-| `scene_mood` | `enum` | Scene mood: `warm_quiet`, `balanced`, `energetic_tech`, `dark_suspense`, `playful`. |
-| `mix_context` | `enum` | Mixing context: `with_vo` *(default)*, `promo_short_vo` *(dynamic Shorts/Reels with `-16 LUFS` VO)*, `no_vo_reel` *(2-Bus voiceless motion reel)*. |
-| `unpitched_only` | `boolean` | For `kind="sound"`: exclude tonal chimes/bells/alerts so only dry non-tonal foley safe over background music is returned. |
-| `bpm_min`, `bpm_max` | `integer` (`30..240`) | Tempo range for music (automatically accounts for `0.5× / 1× / 2×` octave multiples). |
-| `min_duration_sec` | `number` (`1..3600`) | Minimum duration in seconds. |
-| `exclude_ids` *(v2.1+)* | `integer[]` (up to `50`) | Skip previously returned `site_id` values to fetch fresh alternatives cleanly. |
+| `kind` *(обяз.)* | `"sound"` \| `"music"` | Звуковой эффект (`sound`) или музыка / музыкальный момент (`music`). |
+| `query` *(обяз.)* | `string` (1–400 симв.) | Короткое предметное описание одного образа (**3–6 слов** на одном языке, без отрицаний). Работает на русском и английском. |
+| `limit` | `integer` (`1..10`, по умолч. `3`) | Количество результатов (мягко ограничивается по тарифу без ошибок: Гость до `3`, Free / Pro до `5`, Pro+ / Studio до `10`). |
+| `usage` | `enum` | Роль в монтаже: `ambience_bed`, `foley_action`, `transition`, `ui_accent`, `music_under_vo`, `music_solo`, **`music_moment`**. |
+| `moment_role` | `enum` | Опциональный монтажный приём для `kind="music"` + `usage="music_moment"`: `cliffhanger_cut`, `drop_impact`, `triumph_reveal`, `breakdown_suspense`, `intro_hook`, `emotional_swell`, `outro_resolve`, `break_transition`, `hero_riff_solo`, `intrigue_pulse`, `buildup_riser`, `calm_breathing`, `unexpected_twist`. |
+| `scene_mood` | `enum` | Настроение сцены: `warm_quiet`, `balanced`, `energetic_tech`, `dark_suspense`, `playful`. |
+| `mix_context` | `enum` | Контекст сведения: `with_vo` *(по умолч.)*, `promo_short_vo` *(динамичный Shorts/Reels с диктором `-16 LUFS`)*, `no_vo_reel` *(безголосый моушн-ролик, 2-Bus)*. |
+| `unpitched_only` | `boolean` | Для `kind="sound"`: отсеивает тональные чаймы/колокольчики/алерты, оставляя сухой нетональный фоли поверх музыки. |
+| `bpm_min`, `bpm_max` | `integer` (`30..240`) | Диапазон темпа BPM для музыки (с учётом октавной кратности `0.5× / 1× / 2×`). |
+| `min_duration_sec` | `number` (`1..3600`) | Минимальная длительность трека в секундах. |
+| `exclude_ids` *(v2.1+)* | `integer[]` (до `50`) | Исключить уже показанные `site_id`, чтобы получить свежие альтернативы. |
 
-### 2. `batch_search_audio` *(MCP v2.1+, Pro+ / Studio / Archive Pro)*
+### 2. `batch_search_audio` *(MCP v2.1+, Pro+ / Studio / Архивный Pro)*
 
-Search SFX and music for **up to 20 scenes in a single MCP call** (consumes only `1` RPM rate-limit token per batch; quota is charged per non-empty non-cached scene; identical scene repeats within 5 minutes cost `0` quota).
+Пакетный подбор SFX и музыки сразу для **до 20 сцен за один вызов MCP** (списывает только `1` токен RPM на весь пакет; квота списывается по каждой непустой некэшированной сцене; повтор за 5 минут стоит `0` квоты).
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 |---|---|---|
-| `scenes` *(required)* | `object[]` (`1..20`) | Array of scene search items with all `search_audio` parameters plus optional `scene_id` and `timestamp_sec` echoed back in results. |
-| `deduplicate_tracks` | `boolean` (default `true`) | Automatically excludes already-picked `site_id` values from subsequent scenes in the same batch so identical transitions never repeat the same sample. |
+| `scenes` *(обяз.)* | `object[]` (`1..20`) | Список сцен с любыми параметрами `search_audio` плюс опциональные `scene_id` и `timestamp_sec`, которые возвращаются в ответе для привязки к таймлайну. |
+| `deduplicate_tracks` | `boolean` (по умолч. `true`) | Автоматически исключает уже подобранные `site_id` в последующих сценах пакета, чтобы похожие переходы не дублировали один и тот же звук. |
 
-- Per-plan batch cap (`get_access.features.max_batch_scenes`): **Pro+** up to `8` scenes, **Studio** up to `20` scenes, **Archive Pro** up to `5` scenes. Excess scenes are returned softly with `status: "batch_limit_exceeded"` (`charged: 0`). Guest, Free, and base Pro use `search_audio` sequentially.
+- Лимит сцен в одном вызове (`get_access.features.max_batch_scenes`): **Pro+** до `8` сцен, **Studio** до `20` сцен, **Архивный Pro** до `5` сцен. Сцены сверх лимита мягко помечаются `status: "batch_limit_exceeded"` (`charged: 0`) без падения всего запроса. На Госте, Free и базовом Pro используй `search_audio`.
 
 ### 3. `get_download_url` *(MCP v2.0+)*
 
-Generate a short-lived (**15 min**) HMAC-signed direct HTTP download URL (`mp3`, `wav`, or `ogg`) for any catalog track returned by `search_audio` — works directly with `curl`, `wget`, Python, Node, and `ffmpeg` (supports `HEAD` and HTTP `Range 206`).
+Выдаёт подписанную короткоживущую (**15 мин**) прямую ссылку на скачивание трека (`mp3`, `wav` или `ogg`) по `site_id` из `search_audio` — качается напрямую через `curl`, `wget`, Python, Node и `ffmpeg` (поддерживает `HEAD` и HTTP `Range 206`).
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 |---|---|---|
-| `site_id` *(required)* | `integer` (`>= 1`) | Catalog track ID from `search_audio` (`item.site_id`). |
-| `format` | `"mp3"` \| `"wav"` \| `"ogg"` | Audio format (`"mp3"` default, instant; `"wav"` and `"ogg"` prepared on demand). |
+| `site_id` *(обяз.)* | `integer` (`>= 1`) | ID трека каталога из `search_audio` (`item.site_id`). |
+| `format` | `"mp3"` \| `"wav"` \| `"ogg"` | Формат аудио (`"mp3"` по умолч., мгновенно; `"wav"` и `"ogg"` готовятся на лету). |
 
-- Works within your tier's download quota (**Guest**: `50` SFX + `20` music one-time, separate from site; **Free**: `50` SFX + `20` music/day, separate from site; **Pro / Pro+ / Studio**: shared daily & monthly download quotas with the site, separate from MCP searches). Quota is charged when the link is issued; repeating the same `(site_id, format)` until midnight MSK costs **`0` quota** (`repeat_free`). Request direct URLs only for final picked tracks.
+- Работает в рамках квоты скачиваний вашего уровня (**Гость**: `50` звуков + `20` музыки разово, отдельно от сайта; **Free**: `50` звуков + `20` музыки/сутки, отдельно от сайта; **Pro / Pro+ / Studio**: общие с сайтом суточные и месячные лимиты скачиваний, отдельно от поисков MCP). Квота списывается при выдаче ссылки; повтор того же `(site_id, format)` до полуночи мск стоит **`0` квоты** (`repeat_free`). Запрашивайте прямые ссылки только для выбранных файлов.
 
 ### 4. `get_access`
 
-Free (`0` quota) check returning your active tier (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, `features` (including `max_results_per_search` and `max_batch_scenes`), rate limits, daily & monthly search quotas, separate `downloads` quotas across all tiers, and reset timestamps. *(In MCP v2.0+, `search_audio` also returns a compact `quota` status block; identical repeats within 5 minutes and empty searches cost `0` quota, while a 5th identical repeat triggers `duplicate_loop`.)*
+Бесплатная проверка (`0` расхода квоты): возвращает текущий тариф (`guest` / `free` / `pro` / `pro_plus` / `studio`), `plan_title`, `tariff_mode`, возможности (`features`, включая `max_results_per_search` и `max_batch_scenes`), rate limits, суточные и месячные лимиты поисков, отдельные лимиты `downloads` для всех уровней и время сброса. *(В MCP v2.0+ `search_audio` также возвращает компактный статус `quota`; идентичные повторы в течение 5 минут и пустые поиски стоят `0` квоты, а 5-й одинаковый повтор включает защиту `duplicate_loop`.)*
 
-### 5. Built-in Free Prompts (`prompts/get`, 0 quota)
+### 5. Бесплатные встроенные промпты (`prompts/get`, 0 квоты)
 
-- **`sound_design_blueprint`** (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) — full spotting checklist, gesture-to-query mapping table, and FFmpeg mixing formulas.
-- **`script_to_audio_plan`** *(v2.1+)* (`language`: `ru | en`, `mix_context`, `batch_enabled`: `yes | no`) — converts a video script or storyboard into a structured cue sheet and `batch_search_audio` / `search_audio` workflow.
-- **`video_music_matcher`** *(v2.1+)* (`genre`, `language`: `ru | en`, `mix_context`) — step-by-step workflow for picking full background beds and `6–11s` directorial `music_moment` cuts with BPM, headroom, and FFmpeg formulas.
+- **`sound_design_blueprint`** (`style`: `ui_showcase | talking_head | fairytale | promo`, `language`: `ru | en`, `mix_context`: `with_vo | promo_short_vo | no_vo_reel`) — полный чек-лист споттинга, карта жестов и формулы сведения в FFmpeg.
+- **`script_to_audio_plan`** *(v2.1+)* (`language`: `ru | en`, `mix_context`, `batch_enabled`: `yes | no`) — превращает сценарий/раскадровку в таблицу споттинга сцен и пошаговый план для `batch_search_audio` / `search_audio`.
+- **`video_music_matcher`** *(v2.1+)* (`genre`, `language`: `ru | en`, `mix_context`) — инструкция по подбору целых музыкальных подложек и `6–11 с` режиссёрских `music_moment` по BPM, headroom и FFmpeg.
 
 ---
 
-## Example: Finding a Directorial Music Moment
+## Пример: поиск музыкального момента
 
 ```json
 {
   "kind": "music",
   "usage": "music_moment",
-  "query": "powerful rock electric guitar transition",
+  "query": "мощный рок переход с электрогитарой в финале",
   "limit": 5
 }
 ```
 
-Each returned moment includes a `moment_cue` object with:
-- `moment_quality` (`8–9` = top curated moments), `instruments_heard_ru`, and `narrative_ru`
-- Ready-to-run `ffmpeg_cut` (`-ss segment_start_sec -t clip_dur_sec`) and `ffmpeg_fade`
-- `sync_mode`: `"peak_align"` (place the cut clip at `T - pre_roll_sec` so the hit lands on exact frame `T`) or `"bed_loop"`
+В ответе возвращается блок `moment_cue`:
+- `moment_quality` (`8–9` — лучшие моменты), `instruments_heard_ru`, `narrative_ru`
+- Готовые строки `ffmpeg_cut` (`-ss segment_start_sec -t clip_dur_sec`) и `ffmpeg_fade`
+- `sync_mode`: `"peak_align"` (ставь старт вырезанного клипа на `T - pre_roll_sec`, чтобы удар попал точно в кадр `T`) или `"bed_loop"`
 
 ---
 
-## Live Showcase (100% Scored via Zvukogram MCP)
+## Витрина: 7 роликов, на 100% озвученных через Звукограм MCP
 
-Watch 6 full multi-genre video demos (all music tracks and all 66 SFX cues fetched directly from `https://zvukogram.com/mcp/` and mastered to `-15 LUFS / ≤ -1.2 dBTP`) on **[zvukogram.com/mcp/](https://zvukogram.com/mcp/)**:
+Посмотреть и послушать все 7 роликов с кликабельными таймкодами каждого трека можно на **[zvukogram.com/mcp/#examples](https://zvukogram.com/mcp/#examples)**:
 
-| # | Demo Video | Genre | Length | Music Track (Live MCP) | SFX Cues |
-|---|---|---|---|---|---:|
-| 1 | Nova Cluster 4.0 | Hi-Tech Launch | 21s | [#98636](https://zvukogram.com/zvuk/98636/) (107 BPM) | 8 |
-| 2 | Sosny Residence | Premium Real Estate | 70s | [#149077](https://zvukogram.com/zvuk/149077/) (73 BPM) | 10 |
-| 3 | Inflation & Compound Interest | YouTube Explainer | 61s | [#96790](https://zvukogram.com/zvuk/96790/) (100 BPM) | 7 |
-| 4 | Morning at a Small Coffee Shop | Cozy Lifestyle | 65s | [#99438](https://zvukogram.com/zvuk/99438/) (98 BPM) | 16 |
-| 5 | Why Do Cats Always Land on Their Feet? | Animated Science | 58s | [#144549](https://zvukogram.com/zvuk/144549/) (80 BPM) | 13 |
-| 6 | The Lighthouse Case #7 | True Crime / Mystery | 62s | [#147523](https://zvukogram.com/zvuk/147523/) (82 BPM) | 12 |
+| # | Ролик | Жанр | Длит. | Музыка (live MCP) | Эффектов |
+|---|---|---|---:|---|---:|
+| 0 | **Цифровой слепок — как ищет MCP** | Продуктовый эксплейнер | 85 с | [#102977](https://zvukogram.com/zvuk/102977/) Солнечный луч + [#91661](https://zvukogram.com/zvuk/91661/) Чувствуй Ритм + [#98595](https://zvukogram.com/zvuk/98595/) | 32 |
+| 1 | Nova Cluster 4.0 | Hi-Tech презентация | 21 с | [#98636](https://zvukogram.com/zvuk/98636/) Радарный импульс (107 BPM) | 8 |
+| 2 | Клубный дом «Сосны Резиденс» | Премиум-реклама | 70 с | [#149077](https://zvukogram.com/zvuk/149077/) Пианино в свежести утра (73 BPM) | 10 |
+| 3 | Инфляция и сложный процент | YouTube-эксплейнер | 61 с | [#96790](https://zvukogram.com/zvuk/96790/) Резонанс Алгоритмов (100 BPM) | 7 |
+| 4 | Утро в маленькой кофейне | Уютный Lifestyle | 65 с | [#99438](https://zvukogram.com/zvuk/99438/) Аромат утреннего кофе (98 BPM) | 16 |
+| 5 | Почему коты всегда падают на лапы? | Мульт / научпоп | 58 с | [#144549](https://zvukogram.com/zvuk/144549/) Парижский полдень за столиком (80 BPM) | 13 |
+| 6 | Дело маяка №7 | Трукрайм / детектив | 62 с | [#147523](https://zvukogram.com/zvuk/147523/) Кларнет в дымке архива (82 BPM) | 12 |
 
 ---
 
-## Repository Layout
+## Структура репозитория
 
 ```text
-├── bin/zvukogram-mcp.js           # Zero-dep Node.js stdio <-> Streamable HTTP bridge (+ --check)
-├── configs/                       # Drop-in config templates for 8+ MCP clients
+├── bin/zvukogram-mcp.js           # 0-dep Node.js stdio <-> Streamable HTTP бридж (+ --check)
+├── configs/                       # Готовые конфиги для 8+ MCP-клиентов
 ├── docs/
-│   ├── setup.en.md                # Agent-ready setup & workflow guide (EN)
-│   └── setup.md                   # Agent-ready setup & workflow guide (RU)
+│   ├── setup.md                   # Инструкция подключения для AI-агентов (RU)
+│   └── setup.en.md                # Инструкция подключения для AI-агентов (EN)
 ├── skills/zvukogram-audio/
-│   └── SKILL.md                   # AI agent sound-design spotting & mixing skill
-├── .claude-plugin/                # Claude Code plugin & marketplace manifests
-├── .mcp.json                      # Drop-in remote MCP configuration
-├── server.json                    # Official MCP Registry manifest (schema 2025-12-11)
-└── test/bridge.test.js            # Automated unit + optional live endpoint tests
+│   └── SKILL.md                   # Скилл саунд-дизайна и споттинга для AI-агентов
+├── .claude-plugin/                # Манифесты плагина для Claude Code
+├── .mcp.json                      # Готовый конфиг удалённого MCP
+├── server.json                    # Манифест для Official MCP Registry (schema 2025-12-11)
+└── test/bridge.test.js            # Автотесты бриджа (офлайн + опциональный --live)
 ```
 
 ---
 
-## Development & Testing
+## Проверка и тесты
 
 ```bash
-# Run offline unit tests (framing, CLI args, SSE parsing, mock HTTP server)
+# Офлайн unit-тесты (NDJSON, Content-Length, SSE, CLI-флаги, мок-сервер)
 npm test
 
-# Run free live connectivity check against https://zvukogram.com/mcp/ (0 quota)
+# Бесплатная проверка подключения и квоты на https://zvukogram.com/mcp/ (0 квоты)
 npm run check
 
-# Run full test suite including live handshake
+# Полный прогон включая живой рукопожатие-тест
 npm run test:live
 ```
 
 ---
 
-## Quotas & Pricing
+## Тарифы и квоты
 
-| Tier | SFX Search | Music Search | SFX Downloads | Music Downloads | Max `limit` | Batch scenes | Rate Limit (RPM / burst) |
+| Тариф | Поиск звуков | Поиск музыки | Скачать звуки | Скачать музыку | Макс. `limit` | Батч сцен | Частота (RPM / burst) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Guest** (no key) | 50 one-time | 20 one-time | 50 one-time | 20 one-time | 3 | — | 6 / 4 |
-| **Free Account** ([API key](https://zvukogram.com/profile/)) | **50 / day** | **20 / day** | **50 / day** | **20 / day** | 5 | — | 12 / 6 |
-| **Pro** ([299 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1,500 | 50 / 500 | 150 / 1,500 | 50 / 500 | 5 | — *(Archive: 5)* | 20 / 8 |
-| **Pro+** ([599 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5,000 | 200 / 3,000 | 500 / 5,000 | 150 / 2,000 | 10 | **8** | 40 / 12 |
-| **Studio** ([1,490 ₽/mo](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2,000 / 30,000 | 1,000 / 15,000 | 1,500 / 15,000 | 500 / 5,000 | 10 | **20** | 60 / 20 (priority) |
+| **Гость** (без ключа) | 50 разово | 20 разово | 50 разово | 20 разово | 3 | — | 6 / 4 |
+| **Бесплатный аккаунт** ([API-ключ](https://zvukogram.com/profile/)) | **50 в день** | **20 в день** | **50 в день** | **20 в день** | 5 | — | 12 / 6 |
+| **Pro** ([299 ₽/мес](https://zvukogram.com/index.php?r=kassaV2/pro)) | 150 / 1 500 | 50 / 500 | 150 / 1 500 | 50 / 500 | 5 | — *(Архив: 5)* | 20 / 8 |
+| **Pro+** ([599 ₽/мес](https://zvukogram.com/index.php?r=kassaV2/pro)) | 500 / 5 000 | 200 / 3 000 | 500 / 5 000 | 150 / 2 000 | 10 | **8** | 40 / 12 |
+| **Studio** ([1 490 ₽/мес](https://zvukogram.com/index.php?r=kassaV2/pro)) | 2 000 / 30 000 | 1 000 / 15 000 | 1 500 / 15 000 | 500 / 5 000 | 10 | **20** | 60 / 20 (приоритет) |
 
-- Paired numbers mean **per day / per subscription month** (daily resets at `00:00 MSK`). Always rely on `get_access` for the user's live balances (`downloads.remaining`, `downloads.monthly_remaining`, `downloads.period`).
-- Identical search repeats within 5 minutes, empty results, server errors, and same-day repeat downloads (`site_id + format`) cost **`0` quota**.
-- Parallel agent tool-call batches are queued smoothly without `busy` errors; downloads use an independent rate-limit bucket from search.
+- Цифры в паре означают **сутки / месяц подписки** (дневные обновляются в `00:00 мск`). На архивном Pro (`downloads.shared_with_search: true`) поиск и скачивание делят одну суточную квоту внутри раздела.
+- Повторы того же поиска за 5 минут, пустые ответы, ошибки сервера и повторные скачивания `(site_id, format)` в тот же день **не списывают квоту (`0`)**.
+- Параллельные пачки вызовов агента аккуратно проходят через очередь без ошибок `busy`; скачивания используют отдельный rate-limit bucket от поиска.
 
 ---
 
-## License
+## Лицензия
 
-MIT © [Zvukogram](https://zvukogram.com)
+MIT © [Звукограм](https://zvukogram.com)

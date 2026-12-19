@@ -197,6 +197,8 @@ async function runTests() {
       assert.strictEqual(tools.httpStatus, 200);
       const names = tools.parsed.result.tools.map((t) => t.name);
       assert.ok(names.includes('search_audio'));
+      assert.ok(names.includes('batch_search_audio'));
+      assert.ok(names.includes('get_download_url'));
       assert.ok(names.includes('get_access'));
 
       const acc = await forwardToRemote(
@@ -206,7 +208,7 @@ async function runTests() {
       );
       assert.strictEqual(acc.httpStatus, 200);
       const parsedAcc = JSON.parse(acc.parsed.result.content[0].text);
-      assert.ok(['guest', 'free', 'pro'].includes(parsedAcc.plan));
+      assert.ok(['guest', 'free', 'pro', 'pro_plus', 'studio'].includes(parsedAcc.plan));
     });
   }
 
