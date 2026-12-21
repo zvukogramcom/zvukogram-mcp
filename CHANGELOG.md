@@ -2,6 +2,17 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [2.1.1] - 2026-12-21
+
+### Added & Expanded
+- **Major SFX catalog expansion (`72,286` → `83,727` public SFX, `114,376` total audio assets):**
+  - Added **+11,441** curated studio & CC0 sound effects across 74 categories (including 8 new studio categories: Close-Mic Foley, Modern UI, Risers & Sweeps, Intros & Outros, Drama & Suspense, 3D Animation & Comedy, Magic & Fairytale, Roomtones & Interiors).
+  - Unlocked **2,073** Gemini Real-Ears audited studio master tracks (`v6`–`v9`) for public MCP search with zero duplicates.
+  - Added **8,764** curated HQ Freesound CC0 foley/ambience/footsteps/nature/crowd tracks + **202** Stage 3 studio cartoon & close-mic foley + **362** curated studio ElevenLabs tracks with bilingual RU+EN MiniLM & calibrated 8-axis acoustic vectors.
+- **Smart Music Markup (`mix_hint.track_edits` across `1,307` top music tracks, search engine `v8.5.2`):**
+  - Bar-aligned seamless `loops` (`main_loop`, `short_loop`, `calm_loop`, `4bar`, `8bar`, `16bar`), `intro_hook`, `transition`, `stinger`, `cutdowns` (`15s`/`30s`/`60s`), `sections`, and `camelot` harmonic key.
+- Aligned `server.json` description (`<= 100` chars) with Official MCP Registry `2025-12-11` schema and refreshed catalog metrics across all READMEs, setup guides, skills, and plugin manifests.
+
 ## [2.1.0] - 2026-12-19
 
 ### Added

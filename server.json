@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.zvukogram/audio-search",
   "title": "Zvukogram Audio Search",
-  "description": "Semantic & acoustic search across 72,000+ sound effects, 30,000+ music tracks, and 4,200+ directorial music moments with mix hints for video editing and AI sound design.",
-  "version": "2.1.0",
+  "description": "Semantic & acoustic search across 83.7k+ SFX, 30.6k+ music tracks & 4.2k+ moments with mix hints.",
+  "version": "2.1.1",
   "websiteUrl": "https://zvukogram.com/mcp/",
   "repository": {
     "url": "https://github.com/zvukogramcom/zvukogram-mcp",

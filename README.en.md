@@ -1,6 +1,6 @@
 # Zvukogram Audio MCP
 
-**Semantic & acoustic search across 72,000+ sound effects, 30,000+ background music tracks, and 4,200+ directorial music moments — built for AI video editors and sound-design agents.**
+**Semantic & acoustic search across 83,700+ sound effects, 30,600+ background music tracks (114,000+ audio assets), and 4,200+ directorial music moments — built for AI video editors and sound-design agents.**
 
 [Русская версия (README.md)](./README.md) · [Live Showcase & Docs](https://zvukogram.com/mcp/) · [Agent Setup (EN)](./docs/setup.en.md) · [Agent Setup (RU)](./docs/setup.md) · [Agent Skill](./skills/zvukogram-audio/SKILL.md)
 
@@ -21,7 +21,7 @@
 - **Hosted Streamable HTTP (`https://zvukogram.com/mcp/`)** — connect in one command or JSON snippet with zero local setup.
 - **Guest access out of the box** — no API key required to try (`50` SFX + `20` music trial searches and `50` SFX + `20` music trial downloads); add an optional key from [zvukogram.com/profile](https://zvukogram.com/profile/) for daily Free (`50/20`) or Pro / Pro+ / Studio quotas.
 - **Built for real video mixes, not just filename search** — every result includes `audio_profile` (acoustic traits, `is_pitched`, `sfx_headroom`), `mix_hint` (silence trim `trim_lead_ms`, peak alignment `peak_offset_ms`, vocal-pocket EQ, sidechain filters, gain bounds), `category`, `downloads`, and `popularity_tier`.
-- **Directorial Music Moments (`usage="music_moment"`)** — find exact **6–11s dramatic turns** inside full tracks (cliffhanger cut, drop impact, intrigue pulse, rock transition, triumphant reveal) with ready-to-run `ffmpeg_cut`, `ffmpeg_fade`, and `peak_align` timestamps.
+- **Directorial Music Moments (`usage="music_moment"`) & Smart Music Markup (`mix_hint.track_edits`)** — find exact **6–11s dramatic turns** inside full tracks (cliffhanger cut, drop impact, intrigue pulse, rock transition, triumphant reveal), plus bar-aligned smart edit points across **1,307 top music tracks**: seamless `4bar`/`8bar`/`16bar`/`main_loop`/`calm_loop`, `intro_hook`, `transition`, `stinger`, `cutdowns`, and `camelot` harmonic key.
 - **Zero-dependency `stdio` bridge included** — for Claude Desktop or any `stdio`-only MCP client, run directly from GitHub with `npx -y github:zvukogramcom/zvukogram-mcp` (Node.js ≥ 18).
 - **Drop-in Agent Skill (`SKILL.md`)** — teaches AI agents visual-event spotting, tonal-clash prevention (`unpitched_only: true`), and 3 proven FFmpeg mixing architectures (`with_vo`, `promo_short_vo`, `no_vo_reel`).
 
@@ -128,7 +128,7 @@ And optionally install the sound-design skill [`skills/zvukogram-audio/SKILL.md`
 
 ### 1. `search_audio`
 
-Semantic & acoustic search across **72,286** sound effects, **30,649** music tracks, and **4,241** curated directorial music moments.
+Semantic & acoustic search across **83,727** sound effects (including **2,073** Real-Ears audited studio masters and curated CC0 foley/ambience), **30,649** music tracks (**1,307** with smart `track_edits` loops & cues), and **4,241** curated directorial music moments.
 
 | Parameter | Type | Description |
 |---|---|---|
