@@ -2,6 +2,11 @@
 
 All notable changes to the Zvukogram Audio MCP distribution, stdio bridge, skill, and documentation are documented here.
 
+## [2.1.2] - 2026-12-29
+
+### Added
+- Added official same-domain PNG `icons` (`512x512` and `192x192` from `https://zvukogram.com/android-chrome-*.png`) to `server.json` (Official MCP Registry schema `2025-12-11`) for UI compatibility and directory completeness scores (including `mcptry.com` `+4` points).
+
 ## [2.1.1] - 2026-12-21
 
 ### Added & Expanded

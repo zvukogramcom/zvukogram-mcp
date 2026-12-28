@@ -3,8 +3,20 @@
   "name": "com.zvukogram/audio-search",
   "title": "Zvukogram Audio Search",
   "description": "Semantic & acoustic search across 83.7k+ SFX, 30.6k+ music tracks & 4.2k+ moments with mix hints.",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "websiteUrl": "https://zvukogram.com/mcp/",
+  "icons": [
+    {
+      "src": "https://zvukogram.com/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://zvukogram.com/android-chrome-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/zvukogramcom/zvukogram-mcp",
     "source": "github"
